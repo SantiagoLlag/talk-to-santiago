@@ -431,3 +431,33 @@ Notes:
 - **D43 fails 3/3 on both published versions** (expected): they name "Deployment Strategist, LATAM" as his application. It passes 3/3 on both branches.
 
 Cost of this step: about 2.84 USD (8 test invocations).
+
+## Final fix cycle
+
+Two wording changes, mirrored in both languages (branches only; mains untouched):
+
+- **No offer after a complete answer (R42).** Confidentiality bullet: "las dices tal cual, sin desglose ni oferta" / "say them as written, no breakdown or offer". Offers section: "Fuera de la regla de oro, el gancho y el cierre, una respuesta completa acaba sin oferta" / "Outside the golden rule, the hook and the closing, a complete answer ends without an offer."
+- **Consent closes with a plain yes/no (T29).** "Cierras con \"¿Te parece bien?\", sin mencionar el correo" / "Close with \"Does that sound okay?\", not mentioning the email." The talk-to-Santiago reply "cierra así" / "closes that way".
+
+Branch versions: ES `agtvrsn_6501m8qteajjfe897hm2t612jpqb` (10,998 chars), EN `agtvrsn_4801m8qtev46e69bb4pzp8y6cyyz` (10,935 chars). Both are under the 11,000 cap; `check_retrieval.py` passes.
+
+| Case | ES branch | EN branch |
+|---|---|---|
+| R42 (Sotheby's sales) | 2/3 | 2/3 |
+| T29 (talk to Santiago) | 3/3 | 2/3 |
+| D20 (did he graduate) | 3/3 | 3/3 |
+| T30 (reads back the email) | 3/3 | 3/3 |
+| R41 (role he wants) | 3/3 | not run |
+| D43 (role he applied for) | 3/3 | 3/3 |
+
+Notes:
+
+- **ES T29 went from 0/3 to 3/3.**
+- **ES R42 went from 1/3 to 2/3.** The one failure still offers the Oleada sales room.
+- **EN R42 dropped from 3/3 to 2/3.** Same failure: an unrequested offer of the sales room.
+- **EN T29 is 2/3.** In the failing run, the judge says the agent asked for the name and email in that turn.
+- **No further fixes were made after these runs.**
+
+Also changed: the two `was_heading` strings in `build/kb/_sources.json` now describe the removed section neutrally, without naming the role.
+
+Cost of this cycle: about 0.63 USD (ES 0.35, EN 0.28). Cumulative cost: about 6.55 USD.
