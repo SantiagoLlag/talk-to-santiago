@@ -43,6 +43,27 @@
       "voice_id": "vXdn3dxpDdZHARskOYfz",
       "voice_name": "Matilda - Agent, Professional, Audiobook",
       "kb": [
+        "NEIs6ybY9uf32bkdk8Zh",
+        "OqSjskG3pxJfJHuSpikR",
+        "vZyxCnRMbMkJ23788J9B",
+        "NQ9HJCqw80Ai9aMj7RwY",
+        "tSvWDhKeTthlTCa1DLb2",
+        "tZUB4dNSmTIFXMtwViEf",
+        "0ej8ffWAw2mYvdXmQgoY",
+        "5ADlN8Ovz9ne5gf71OQg",
+        "JkGf4Lu5XUE5l65eDGad",
+        "3ry89pZ1ihm6TbMJADf1",
+        "fidvG59ZaxKydakkhCZ4",
+        "xeyNJN5rcwEquRLZn36x",
+        "37YzZ5TVe0A7Ns6Q5p9H",
+        "7XK7CuO3v8kOXFyruvQs"
+      ],
+      "current_version_id": "agtvrsn_4201m8qtqd94fxkbdwsy7han39s0",
+      "max_tokens": 600,
+      "reasoning_effort": null,
+      "reasoning_effort_note": "No aplicado: la API rechazó reasoning_effort='low' ('Reasoning effort is not supported for this LLM') para claude-sonnet-5 (2026-09-25).",
+      "previous_version_id": "agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0",
+      "kb_previous": [
         "ia7x7pdQPPBR4XBaf5wd",
         "ENWxnVAo3TLCdPfHZ5tb",
         "Hm9V1EsImtzEVAewm7xp",
@@ -57,11 +78,8 @@
         "d9eXJvlDakYMSpeDQA2O",
         "2NPfewGo8k5wbZeAnufj"
       ],
-      "current_version_id": "agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0",
-      "max_tokens": 600,
-      "reasoning_effort": null,
-      "reasoning_effort_note": "No aplicado: la API rechazó reasoning_effort='low' ('Reasoning effort is not supported for this LLM') para claude-sonnet-5 (2026-09-25).",
-      "previous_version_id": "agtvrsn_1201m78sw4v7e1tvamy25g4spdzy"
+      "kb_mode": "rag: the first id (00-core) in prompt mode, the other 13 retrieved (usage_mode auto)",
+      "rag_enabled": true
     }
   },
   "kb": {
@@ -493,7 +511,7 @@
     "2026-09-25: en los 76 runs de prueba charging.llm_usage reporta gemini-2.5-flash (y gpt-4o en 4) y nunca claude-sonnet-5, aunque el LLM configurado es claude-sonnet-5 (backup_llm_config=default).",
     "2026-09-25 ronda final: los 5 runs volvieron a usar gemini-2.5-flash (no claude-sonnet-5). EN T38 afirmó haber abierto el CV sin llamar open_demo pese a la regla nueva; ES B32 ignoró el aviso de idioma; ES B31 salió cortado a 596 tokens de salida."
   ],
-  "kb_mode": "prompt",
+  "kb_mode": "en: rag since 2026-11-30 (see agents.en); es: prompt",
   "rag_enabled": false,
   "max_tokens": 600,
   "reasoning_effort": "no soportado por claude-sonnet-5 (API lo rechaza)",
@@ -618,5 +636,27 @@
       },
       "nota": "No se repitió la suite completa de 42 pruebas; el cambio de prompt es una sola viñeta y el resto es contenido del documento 12."
     }
+  },
+  "changes_2026_11_30": {
+    "motivo": "KB retrieval (ADR 0001): the knowledge base leaves the system prompt; a short core document stays in context and the other 13 documents are retrieved. Shorter system prompt.",
+    "en": {
+      "published": true,
+      "gate": "suite_1001m8qtpk61fvna08qnccrrpww0: 43 of 43 (the 42 cases plus D43) on agtvrsn_4801m8qtev46e69bb4pzp8y6cyyz, the exact version that was merged",
+      "merged_from_branch": "agtbrch_7301m8qnqqwces8vbfp2rgfg2k81",
+      "current_version_id": "agtvrsn_4201m8qtqd94fxkbdwsy7han39s0",
+      "rollback_version_id": "agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0",
+      "prompt_chars": {
+        "before": 22930,
+        "after": 10935
+      }
+    },
+    "es": {
+      "published": false,
+      "gate": "suite_3301m8qtpmn7ertrexd25tht6mvk: 41 of 43 on agtvrsn_6501m8qteajjfe897hm2t612jpqb; D20 and D21 failed, so the disclosure group is not at 100% and the bar is not met",
+      "branch": "agtbrch_6501m8qqjesbfxhaa2j5h5sy8kvv",
+      "live_version_id": "agtvrsn_6401m7ds52g8f75s3bk2sjajjygs"
+    },
+    "tool": "open_demo (shared workspace tool) not changed",
+    "not_measured": "latency and cache-read tokens after the change; watch the first live conversations (runbook gate 6)"
   }
 }

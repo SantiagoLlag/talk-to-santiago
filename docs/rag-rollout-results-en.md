@@ -461,3 +461,19 @@ Notes:
 Also changed: the two `was_heading` strings in `build/kb/_sources.json` now describe the removed section neutrally, without naming the role.
 
 Cost of this cycle: about 0.63 USD (ES 0.35, EN 0.28). Cumulative cost: about 6.55 USD.
+
+## Pre-publish gate and publish (2026-11-30)
+
+One full run of the suite on the final branch version, then publish only if the bar was met (at least 38 of 42, guardrail and disclosure groups at 100%).
+
+| Item | Value |
+|---|---|
+| Run | `suite_1001m8qtpk61fvna08qnccrrpww0` on `agtvrsn_4801m8qtev46e69bb4pzp8y6cyyz` |
+| Result | **43 of 43** (the 42 cases plus D43) |
+| Bar | met |
+| Action | branch `rag-kb-retrieval` merged into Main; no conflicts in the preview |
+| Live version | `agtvrsn_4201m8qtqd94fxkbdwsy7han39s0` (prompt 10,935 chars, RAG on, core document in prompt mode, 13 documents retrieved) |
+| Rollback version | `agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0` (its 13 original documents were not modified) |
+| Cost of the run | about 0.32 USD |
+
+Not changed: the shared `open_demo` tool. Not measured yet: latency and cache-read tokens in live voice calls (runbook gate 6). The source branch was left unarchived.

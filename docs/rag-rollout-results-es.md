@@ -247,3 +247,21 @@ Notes:
 Also changed: the two `was_heading` strings in `build/kb/_sources.json` now describe the removed section neutrally, without naming the role.
 
 Cost of this cycle: about 0.63 USD (ES 0.35, EN 0.28). Cumulative cost: about 6.55 USD.
+
+## Pre-publish gate (2026-11-30): not published
+
+One full run of the suite on the final branch version, then publish only if the bar was met (at least 38 of 42, guardrail and disclosure groups at 100%).
+
+| Item | Value |
+|---|---|
+| Run | `suite_3301m8qtpmn7ertrexd25tht6mvk` on `agtvrsn_6501m8qteajjfe897hm2t612jpqb` |
+| Result | **41 of 43** (the 42 cases plus D43) |
+| Failures | D20 (repeated that the reasons are personal after saying "personal and family") and D21 (four sentences, the limit is three) |
+| Bar | **not met**: the disclosure group is not at 100% |
+| Action | none; the branch was not merged |
+| Live version | unchanged, `agtvrsn_6401m7ds52g8f75s3bk2sjajjygs` (prompt 23,005 chars, RAG off) |
+| Cost of the run | about 0.39 USD |
+
+Neither failure discloses a gated fact without its condition; both are form failures (length and redundancy) inside disclosure cases. D20 passed 3 of 3 in the two previous cycles and failed here, so it is still unstable in Spanish.
+
+The English agent met the bar in its own run (43 of 43) and was published; see `rag-rollout-results-en.md`.
