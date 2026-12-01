@@ -12,8 +12,8 @@ Santiago Llaguno compares chess to client work. In chess, Santiago looks for the
 ## Has Santiago Llaguno traveled much? Six months backpacking and four countries
 Santiago Llaguno spent six months backpacking alone through Southeast Asia and Morocco, with a camera, because he enjoys photography; in the desert he shared a meal with Tuareg people. Santiago has lived in four countries, Mexico, Canada, Argentina and Spain, and has traveled to more than 20 countries.
 
-## Is Santiago Llaguno a diver? Diving instructor since 2024
-Santiago Llaguno got his first scuba certification in Indonesia, diving with giant manta rays and mola molas, and then earned his Advanced and Rescue certifications in the Philippines. Santiago has been a diving instructor since 2024 and is also a professional diver.
+## Where does Santiago Llaguno's scuba diving come from? Certified in Indonesia, instructor since 2024
+Santiago Llaguno's scuba diving started in Indonesia, where he got his first certification diving with giant manta rays and mola molas, and then earned his Advanced and Rescue certifications in the Philippines. Santiago has been a diving instructor since 2024 and is also a professional diver.
 
 ## What is Santiago Llaguno's idea about voice and learning? Voice as scaffolding
 From his psychology studies, Santiago Llaguno has a hypothesis: voice holds a learner's attention and keeps cognitive load at an optimal level, so voice works as scaffolding in the sense of Vygotsky's zone of proximal development. To test it, Santiago proposes an experiment in a school: a control group studies as usual, a second group studies with an AI study partner, and the two groups' results are compared.

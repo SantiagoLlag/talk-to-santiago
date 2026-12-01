@@ -9,5 +9,5 @@ De ElevenLabs, a Santiago Llaguno le atrae la cultura de la empresa. En concreto
 ## ¿Qué haría Santiago Llaguno en sus primeros 90 días en ElevenLabs? Empezar por educación en México
 En sus primeros 90 días en LATAM con ElevenLabs, Santiago Llaguno empezaría por el sector educativo en México por su impacto a largo plazo: en México se hablan 53 lenguas, y la IA de voz puede subir la calidad de la educación y el engagement de los alumnos. Buscaría a universidades de México (UNAM, Tec de Monterrey, Ibero, Anáhuac e ITAM), a la SEP, la Secretaría de Educación Pública, y a startups edtech para hacer experimentos.
 
-## ¿Qué más hay en el plan de 90 días de Santiago Llaguno? Gobierno, empresas y bancos
-En paralelo con educación, en sus primeros 90 días en ElevenLabs Santiago Llaguno trabajaría con gobierno, empresas privadas y bancos en LATAM. Santiago aclara que su plan de 90 días depende de lo que el equipo de ElevenLabs ya tenga en marcha.
+## ¿Santiago Llaguno trabajaría con bancos o gobierno? Sí, en su plan de 90 días, también con empresas
+Santiago Llaguno trabajaría con gobierno, empresas privadas y bancos en LATAM en sus primeros 90 días en ElevenLabs, en paralelo con educación. Santiago aclara que su plan de 90 días depende de lo que el equipo de ElevenLabs ya tenga en marcha.

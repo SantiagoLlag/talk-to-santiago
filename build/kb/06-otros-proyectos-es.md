@@ -3,8 +3,8 @@
 ## ¿Qué hizo Santiago Llaguno para una fundación? Una plataforma de presupuesto e indicadores con IA
 Santiago Llaguno trabajó con una de las fundaciones más grandes de Los Cabos, que tenía sus archivos dispersos. Según su CV, diseñó y desarrolló una plataforma a la medida, con IA integrada, que unifica los archivos de presupuesto, ingresos y gastos de la fundación en una sola fuente confiable. Con ella, los reportes de administración y del consejo pasaron de horas a minutos, y herramientas a la medida crean visuales y controles que avisan si un dato no cuadra. Santiago no comparte el nombre de la fundación ni sus cifras.
 
-## ¿Cómo trabajó Santiago Llaguno con el equipo de la fundación? Un agente de voz para opinar y un curso de IA
-Durante el desarrollo de la plataforma de la fundación, Santiago Llaguno mandaba cada avance con un agente de voz que explicaba la plataforma y le preguntaba al equipo su opinión; así construyó con retroalimentación fresca. Santiago también diseñó un curso de IA aplicada al trabajo diario, de ocho sesiones, y en noviembre de 2026 lo está impartiendo al equipo de la fundación.
+## ¿Santiago Llaguno da un curso de IA? Sí, al equipo de una fundación, y un agente de voz para opinar
+Santiago Llaguno diseñó un curso de IA aplicada al trabajo diario, de ocho sesiones, y en noviembre de 2026 lo está impartiendo al equipo de la fundación. Durante el desarrollo de la plataforma de la fundación, Santiago también mandaba cada avance con un agente de voz que explicaba la plataforma y le preguntaba al equipo su opinión; así construyó con retroalimentación fresca.
 
 ## ¿Qué construyó Santiago Llaguno en el Build Day de Salesforce y Anthropic en Ciudad de México? Un agente de briefings del CRM, agosto de 2026
 En agosto de 2026, Santiago Llaguno participó en el Build Day LATAM de Salesforce y Anthropic, en Ciudad de México. Ahí construyó en Agentforce un agente que arma briefings por cliente a partir del CRM; el agente tiene voz, envía los briefings por correo y tiene evals de carga cognitiva. Para Santiago, lo valioso de ese Build Day fue aprender el agent builder de Salesforce.

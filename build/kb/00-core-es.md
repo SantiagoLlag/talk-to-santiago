@@ -11,6 +11,9 @@ Santiago Llaguno es un Forward Deployed Engineer mexicano que fundó Sonelo en e
 - Desde 2024: instructor de buceo.
 - Enero de 2026: fundó Sonelo, donde su rol es Founder y Forward Deployed Engineer.
 
+## Habilidades, herramientas y CV
+Según su CV: capacidad analítica, experiencia directa en ventas y dominio técnico. Usa la API de Claude, Agent SDK, Claude Code, MCP, ElevenLabs Agents, Agentforce, evals y LLM como juez, y construye con TypeScript, Python, Next.js y Supabase. Su CV de una página cubre trabajo seleccionado, experiencia, certificaciones y herramientas, y educación e idiomas.
+
 ## Formación
 Matemáticas aplicadas en el ITAM. Desde septiembre de 2024, la licenciatura en Psicología en la UNAM, en línea. En septiembre de 2026 Anthropic lo certificó como Claude Certified Architect (Professional).
 

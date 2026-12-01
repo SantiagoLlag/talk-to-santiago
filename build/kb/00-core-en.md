@@ -11,6 +11,9 @@ Santiago Llaguno is a Mexican Forward Deployed Engineer who founded Sonelo in Ja
 - Since 2024: diving instructor.
 - January 2026: founded Sonelo, where his title is Founder and Forward Deployed Engineer.
 
+## Skills, tools and CV
+Per his CV: analytical skill, firsthand sales experience and technical command. He uses the Claude API, Agent SDK, Claude Code, MCP, ElevenLabs Agents, Agentforce, evals and LLM-as-judge, and builds with TypeScript, Python, Next.js and Supabase. His one-page CV covers selected work, experience, certifications and tools, and education and languages.
+
 ## Education
 Applied mathematics at ITAM. Since September 2024, a bachelor's in Psychology at UNAM, online. In September 2026 Anthropic certified him as a Claude Certified Architect (Professional).
 

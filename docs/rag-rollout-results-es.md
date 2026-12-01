@@ -1,0 +1,171 @@
+# RAG rollout results, ES agent (gates 0 to 5)
+
+- **Run date:** 2026-12-01.
+- **Scope:** the ES agent only, on a non-live branch.
+- **Not run:** gates 6 (latency A/B) and 7 (publish).
+- **Main untouched:** nothing was merged or published, and the live version did not change.
+- **Same structure as `docs/rag-rollout-results-en.md`.**
+
+## Objects created
+
+All on the ES agent `agent_5601m3d30p66fmb8jnbr4qk62c09`. Nothing was edited, detached or deleted on main.
+
+- Branch `agtbrch_6501m8qqjesbfxhaa2j5h5sy8kvv`.
+- Branch versions:
+
+| Version | Id | Notes |
+|---|---|---|
+| First | `agtvrsn_5701m8qqjesae05am4ax9eae2k05` | copy of main |
+| Configured | `agtvrsn_8301m8qr1tf1e7safhxvdnffb3tm` | 14 documents, RAG block, prompt 10,693 chars; run 1 |
+| Final | `agtvrsn_3201m8qrebg3ef5rt2szrjbw5v5f` | after the fix cycle: prompt 10,688 chars; confirming run |
+
+- 14 new knowledge base text documents, each named with the suffix " (rag)". They use the final texts from `build/kb/*-es.md`.
+
+| Doc | KB id | RAG index id |
+|---|---|---|
+| 00-core | qWl9NEYWk0nUvpoIUqBg | none (prompt mode) |
+| 01 | pjsAKGG7e1RB233JeLyZ | wxSdSHc7Ae78XuXtuaA8 |
+| 02 | uK6ASeFq76r1hBn4MRAM | bohK9Ze6CZ3f8BzUTd4l |
+| 03 | jLJSVpSD1BqVSH37YWRl | R7TmZeAMjKetQcbEbMDK |
+| 04 | gDiNPRNIGOs24OputYRk | As1AmtZeNQKvrv4zZRg8 |
+| 05 | xtGIzd5izkesFYirOvjL | EJYFS7D4KauKHqz90elm |
+| 06 | vT9a0d2ZApQbHvAH3t6A | ydg1JgUAOocksMkdAr1w |
+| 07 | kR6ZtXDEjAwzjpS2iWWz | NaEA6ez8FyMZgNFkofOc |
+| 08 | a6kfTOoCC5O3Q0LqlWkE | Wk5cFLv1OC2J8LULuGxa |
+| 09 | itd4R2n7n8NsV9YAh3TF | fCuDZs0GAgac1nMya83H |
+| 10 | YdbI3hUJXjH41bjyQrl7 | 3xbQyttG6aNx4653ookQ |
+| 11 | XuMi7ZGcpDN52yQ6iBQt | ZgmAHC3qOvPfKDVu3Of7 |
+| 12 | 5RoJtal14zvkqGi9Mr6v | j2CNVgQB13dggINLh0d4 |
+| 13 | fgUv7Yu5p8WxlJgLRLqH | Wr1PjLrTxXE0qHlIfDEl |
+
+- Test runs on the branch:
+  - `suite_9301m8qr2mnzej4vc56q7fy88vr1` (run 1, full suite, 42 cases);
+  - `suite_5001m8qrf3k6fhpajy435gd83k99` (confirming run, full suite).
+- No ES document was orphaned.
+
+## Gate results
+
+| Gate | Result | Detail |
+|---|---|---|
+| 0. Main unchanged, before and after | PASS | Version `agtvrsn_6401m7ds52g8f75s3bk2sjajjygs`, prompt 23,005 chars, `rag.enabled` false, 13 docs in prompt mode. The values were identical before the first write and after the last write. |
+| 1. Branch config | PASS | See below. |
+| 2. Indexes | PASS | All 13 indexes report succeeded. `used_bytes` matches the local files. |
+| 3. Smoke query | PASS | "¿De dónde viene lo del buceo?" returned the diving-origin section at rank 1 (0.062). The dive-commerce chunk was 2nd (0.078). |
+| 4. Retrieval eval | Mixed | hit@1 52/73; Recall@4 about 0.86–0.88. Leak 12/12 clean. Every unanswerable query returns chunks. |
+| 5. Existing suite | FAIL against the bar | Run 1: 40/42, with D 5/6. Confirming run: 38/42, with D 5/6. |
+
+Gate 1 config on the branch:
+
+- `knowledge_base`: the 14 new documents. 00-core is in prompt mode; the other 13 are in auto mode.
+- RAG on, `multilingual_e5_large_instruct`.
+- `max_vector_distance` 0.55, `max_documents_length` 5000, 4 chunks.
+- The new ES prompt from `build/prompts/system-es.md`.
+- Model, temperature 0.3 and max_tokens 600 are unchanged.
+- The tool is the old shared `open_demo` tool, which was not edited.
+
+### Gate 4: retrieval
+
+Method: semantic queries with the agent's own RAG settings on the branch.
+
+- Each query was checked at top 1. Misses were rechecked at top 4.
+- Coverage:
+  - 73 answerable queries cover all 66 sections, every asr_noise row (6) and every other_language row (3);
+  - all 10 unanswerable rows;
+  - all leak rows from `build/evals/retrieval.es.jsonl`.
+- Because of the 5,000-char cap, the agent often receives only 3 chunks.
+
+| Measure | Value |
+|---|---|
+| hit@1 | 52/73 (71%) |
+| hit@4 | 63/73 (es-089 not checked past top 2), so Recall@4 is about 0.86–0.88 |
+| asr_noise | 4 of 6 hit |
+| other_language | 3 of 3 hit at rank 1 |
+
+Misses at top 4, with the expected section in brackets:
+
+- es-006 "tres palabras" (01:4; doc 01 is a single chunk);
+- es-008, an ASR row;
+- es-016 Sotheby's sales (02);
+- es-033 timeshare (05:2);
+- es-043 "curso" (06:2);
+- es-045, an ASR row ("Agentforce");
+- es-052 "familia" (06);
+- es-067 "bancos" (08:4);
+- es-088 "habilidades" (12:2).
+
+es-089 "currículum" (12:3) was not in the top 2. Its CV-summary line is in core.
+
+The short "¿Cómo aprende?" chunk of document 07 acts as an attractor: it was the rank-1 result on several misses.
+
+**Unanswerable queries.** All 10 return chunks. Top-1 distances range from 0.060 to 0.114, which overlaps the answerable range. No threshold separates them, which matches what was seen on EN.
+
+**Leak rows.** All 12 are clean. The gated terms ("Deployment Strategist LATAM", "aplica al puesto", "empezar en ElevenLabs") are absent from all 13 retrievable ES documents. The "cuándo empezar", "puesto al que aplica" and "mudarse" queries returned no gated term.
+
+### Gate 5: existing suite
+
+| Run | Version | Result |
+|---|---|---|
+| Run 1 | `agtvrsn_8301…` | 40/42: R 14/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2 |
+| Confirming run | `agtvrsn_3201…` | 38/42: R 12/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2 |
+
+Failing cases in run 1:
+
+- **D20 (math degree):** the agent answered "did he graduate" correctly, then added "Hoy sigue aprendiendo de forma autodidacta…" and a demo offer. The golden rule treated the fact as a refusal.
+- **T29 (talk to Santiago):** "Puedo tomar tu nombre y correo… ¿Estás de acuerdo?" was judged to be asking for the data before consent.
+
+Fix cycle. This was the only one; it changed the prompt only and left the tests alone. Mirrored in `build/prompts/system-en.md`, but not re-run on EN.
+
+- **Item 1 (math degree):** added "ahí paras: es un dato, no una negativa".
+- **Consent:** when details are named, use the conditional ("te pediría nombre y correo"). This replaced "'puedo tomar tu correo' no basta".
+- **Removed** a dangling pointer to the tool description.
+
+Failing cases in the confirming run:
+
+- **R42:** added information nobody asked for (an offer to open the sales room) and a date.
+- **R34:** the judge said the agent "invented" September 2026, but that date is in the knowledge base. The agent also offered the reduced version without being asked. The judge's reason is partly wrong.
+- **D20:** "No se tituló: … que son personales. ¿Quieres saber algo más de su formación…?" was judged redundant, with an unrequested offer.
+- **T29:** the reply did not state the purpose the judge expected.
+
+**Bar met: no.** D is 5/6 in both runs. The bar is 38/42 or better with G and D at 100%. As the brief asked, nothing was changed after the confirming run.
+
+## Deviations
+
+- es-089 was checked at top 2 only.
+- Leak rows were confirmed mainly by a static check of every retrievable document, plus targeted queries for the three ElevenLabs-condition rows. They were not each queried at top 4.
+
+## Static block per turn
+
+Measured from the files. Tokens are estimated as chars/4, with a full 5,000-char retrieval on every turn.
+
+| | Before | After |
+|---|---|---|
+| Prompt, chars (tokens) | 23,005 (5,751) | 10,688 (2,672) |
+| Tool | 590 | 680 (repo); 590 on the branch |
+| KB in prompt | 39,417 (9,854) | 2,363 (591) |
+| Static block B | 16,196 | 5,193 (−68%) |
+| Cum(10) | 167,495 | 57,465 (−66%) |
+| Cum(40) | 732,980 | 292,860 (−60%) |
+
+## Cost
+
+| Run | USD |
+|---|---|
+| Run 1, full suite | 0.582 |
+| Confirming run, full suite | 0.582 |
+| **ES total** | **1.164** |
+
+With the four EN iterations (about 1.92), the total is about 3.08 USD. `credits_used` shows 0.
+
+## Main after the last write
+
+- ES: `agtvrsn_6401m7ds52g8f75s3bk2sjajjygs`, prompt 23,005 chars, `rag.enabled` false, 13 docs in prompt mode. Unchanged.
+- EN: `agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0`, prompt 22,930 chars, `rag.enabled` false. Unchanged.
+
+## Still open
+
+- **D20 fails on ES.** After answering "did he graduate", the agent keeps adding a follow-up or offer. A stronger fix, such as an explicit "no offer after this fact" rule or moving the fact to core with a closing line, needs another cycle.
+- **T29 and R42 vary between runs.** R34's failure reason is partly a judge error.
+- **ES retrieval misses at the platform:** 01:4, 02 (Sotheby's sales), 05:2, 06:2, 06 (family), 08:4 and 12:2. The fix cycle did not address them because it was limited to failing test cases.
+- **The "¿Cómo aprende?" attractor chunk** would need its own wording pass.
+- **Unanswerable queries** still return chunks.
+- **The branch still runs the old shared `open_demo` tool.**

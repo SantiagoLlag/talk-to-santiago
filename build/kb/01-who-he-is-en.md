@@ -9,5 +9,5 @@ In September 2026, Anthropic certified Santiago Llaguno as a Claude Certified Ar
 ## What languages does Santiago Llaguno speak? Native Spanish and C2 English
 Santiago Llaguno is a native Spanish speaker. According to his November 2026 CV, Santiago speaks English at a C2 level. His CV also says Santiago is open to travel and relocation.
 
-## What defines Santiago Llaguno? Three traits: speed, motivation and range
-Three traits define Santiago Llaguno. First, he learns very fast: he picks up new tools and new fields quickly. Second, he is highly motivated and loves working with AI. Third, he has a broad background that covers mathematics, psychology, AI tools, chess and travel; that range gives Santiago a broad perspective that helps him understand clients.
+## How would you describe Santiago Llaguno in three words? Speed, motivation and range
+Three words describe Santiago Llaguno: speed, motivation and range. First, he learns very fast: he picks up new tools and new fields quickly. Second, he is highly motivated and loves working with AI. Third, he has a broad background that covers mathematics, psychology, AI tools, chess and travel; that range gives Santiago a broad perspective that helps him understand clients.

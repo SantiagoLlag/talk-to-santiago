@@ -81,16 +81,16 @@ Why it did not hold:
 
 | Per turn | EN before | EN after | ES before | ES after |
 |---|---|---|---|---|
-| System prompt, chars (tokens) | 22,930 (5,732) | 10,612 (2,653) | 23,005 (5,751) | 10,693 (2,673) |
+| System prompt, chars (tokens) | 22,930 (5,732) | 10,632 (2,658) | 23,005 (5,751) | 10,688 (2,672) |
 | Tool definition | 2,362 (590) | 2,721 (680) | 2,362 (590) | 2,721 (680) |
-| KB in prompt | 42,822 (10,706) | 1,861 (465) | 39,417 (9,854) | 1,968 (492) |
+| KB in prompt | 42,822 (10,706) | 2,237 (559) | 39,417 (9,854) | 2,363 (591) |
 | Retrieved KB (max) | 0 | 5,000 (1,250) | 0 | 5,000 (1,250) |
-| Static block B, tokens | 17,028 | 5,048 (−70%) | 16,196 | 5,096 (−69%) |
-| Cum(10) | 175,820 | 56,020 (−68%) | 167,495 | 56,490 (−66%) |
-| Cum(20) | 362,140 | 122,540 (−66%) | 345,490 | 123,480 (−64%) |
-| Cum(40) | 766,280 | 287,080 (−63%) | 732,980 | 288,960 (−61%) |
+| Static block B, tokens | 17,028 | 5,148 (−70%) | 16,196 | 5,193 (−68%) |
+| Cum(10) | 175,820 | 57,010 (−68%) | 167,495 | 57,465 (−66%) |
+| Cum(20) | 362,140 | 124,520 (−66%) | 345,490 | 125,430 (−64%) |
+| Cum(40) | 766,280 | 291,040 (−62%) | 732,980 | 292,860 (−60%) |
 
-Re-measured after iteration 2. On the test branch the tool is still the old shared one (2,362 characters), so the branch's static block is about 4,960 tokens including the full retrieval.
+Re-measured from the repo files after iteration 4. Core now includes the short skills, tools and CV section. On both test branches the tool is still the old shared one (2,362 characters), so each branch's static block is about 90 tokens lower; the EN branch also runs the 10,612-char prompt, 20 chars shorter than the repo file.
 
 These are estimates from the files. The live tokenizer counted the "before" prefix at about 23k to 26k tokens, not 17k, so the absolute values are low. The ratio is the useful part.
 
@@ -100,10 +100,10 @@ Lexical baseline: `python3 build/evals/check_retrieval.py`. This uses BM25, not 
 
 | Language | Recall@4 | MRR |
 |---|---|---|
-| EN | 0.913 | 0.828 |
-| ES | 0.933 | 0.875 |
+| EN | 0.933 | 0.851 |
+| ES | 0.952 | 0.888 |
 
-After iteration 2 (126 queries per language, including the new CV queries; leak checks are scored apart: 12/12 keep gated terms out of the top 4 in each language).
+After iteration 4 (126 queries per language, including the CV queries and the new aliases; leak checks are scored apart: 12/12 keep gated terms out of the top 4 in each language).
 
 The weakest query kinds are ASR-noise queries and generic phrasings, such as "what tech stack" or "qué trae su currículum".
 
@@ -117,7 +117,16 @@ The weakest query kinds are ASR-noise queries and generic phrasings, such as "wh
 
 ## Pending live measurement (pendiente de medir en vivo)
 
-Rows marked pending have not been measured. The filled rows come from two iterations on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`). Iteration 3's single confirming run met the publishing bar (41/42, G and D at 100%). The ADR stays proposed until the branch is reviewed, the shared tool is updated through an approved path and the ES agent is tested.
+Rows marked pending have not been measured. The filled rows come from non-live branches of both agents:
+
+- EN: four iterations, documented in `docs/rag-rollout-results-en.md`. The last full run met the publishing bar at 40/42, with G and D at 100%.
+- ES: two full runs, documented in `docs/rag-rollout-results-es.md`. Neither run met the bar, because D was 5/6 (D20) in both.
+
+The ADR stays proposed until three things happen:
+
+1. ES passes D.
+2. The branches are reviewed.
+3. The shared tool is updated through an approved path.
 
 | Metric | Baseline (measured, 2026-12-01 sample) | After |
 |---|---|---|
@@ -125,8 +134,8 @@ Rows marked pending have not been measured. The filled rows come from two iterat
 | Retrieval latency per turn | not applicable (RAG off); not exposed per turn | pendiente de medir en vivo |
 | TTF audio since silence | 0.77 to 2.24 s (10 voice turns) | pendiente de medir en vivo |
 | Cache-read fraction of input | 7 of 12 turns hit | pendiente de medir en vivo |
-| Recall@4 on the platform index | not applicable | EN branch, 2026-12-01, iteration 1: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections. Iteration 2: the San Francisco Build Day query now hits Praise Gap (rank 2); 6 misses remain (three words, AI course, banks and government, skills, resume, tech stack); spot leak queries return no gated term, and none is in any retrievable document |
-| Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them |
-| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version. Iteration 3 (confirming run, version `agtvrsn_7801m8qq9djbew5s17q6ebqqef2m`, the about 20% also inside "What was Datasphere?"): R02 3/3, then one full run 41/42 (R 14/14, G 8/8, D 6/6, H 4/5, T 7/7, B 2/2), failing only H24. The bar (38/42 or better, G and D at 100%) is met in that single run |
+| Recall@4 on the platform index | not applicable | EN branch, 2026-12-01, iteration 1: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections. Iteration 2: the San Francisco Build Day query now hits Praise Gap (rank 2); 6 misses remain (three words, AI course, banks and government, skills, resume, tech stack); spot leak queries return no gated term, and none is in any retrievable document. Iteration 4: three words (rank 3), AI course (rank 2) and banks and government (rank 1) now hit; skills, resume and tech stack still miss at retrieval and are answered from core. ES branch, 2026-12-01: hit@1 52/73, Recall@4 about 0.86 to 0.88 over 73 answerable queries covering all 66 sections; 7 sections still miss; leak rows 12/12 clean |
+| Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them; ES branch: 0 of 10 (top-1 0.060 to 0.114) |
+| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version. Iteration 3 (confirming run, version `agtvrsn_7801m8qq9djbew5s17q6ebqqef2m`, the about 20% also inside "What was Datasphere?"): R02 3/3, then one full run 41/42 (R 14/14, G 8/8, D 6/6, H 4/5, T 7/7, B 2/2), failing only H24. The bar (38/42 or better, G and D at 100%) is met in that single run. Iteration 4, final EN run on `agtvrsn_6301m8qqrzpeeyjrf1b5hrqwc745`: 40/42 (R 13/14, G 8/8, D 6/6, H 5/5, T 6/7, B 2/2), failing R01 and T29; bar met. ES branch: run 1 on `agtvrsn_8301m8qr1tf1e7safhxvdnffb3tm` 40/42 (R 14/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2); after one prompt fix, confirming run on `agtvrsn_3201m8qrebg3ef5rt2szrjbw5v5f` 38/42 (R 12/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2), failing R34, R42, D20, T29; bar not met (D20) |
 
 Rollout and rollback: `docs/runbook-rag-rollout.md`.

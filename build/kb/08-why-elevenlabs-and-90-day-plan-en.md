@@ -9,5 +9,5 @@ What draws Santiago Llaguno to ElevenLabs is the company culture. He values the 
 ## What would Santiago Llaguno do in his first 90 days at ElevenLabs? Start with education in Mexico
 In his first 90 days in Latin America with ElevenLabs, Santiago Llaguno would start with the education sector in Mexico because of its long-term impact: Mexico has 53 languages, and voice AI can raise the quality of education and student engagement. He would approach Mexican universities (UNAM, Tec de Monterrey, Ibero, Anáhuac and ITAM), the SEP, Mexico's federal Ministry of Public Education, and edtech startups where ElevenLabs could run experiments.
 
-## What else is in Santiago Llaguno's 90-day plan? Government, companies and banks
-In parallel with education, during his first 90 days at ElevenLabs Santiago Llaguno would work with government, private companies and banks in Latin America. Santiago's 90-day plan depends on what the ElevenLabs team already has in motion.
+## Would Santiago Llaguno work with banks or government? Yes, in his 90-day plan, with companies too
+Santiago Llaguno would work with government, private companies and banks in Latin America during his first 90 days at ElevenLabs, in parallel with education. Santiago's 90-day plan depends on what the ElevenLabs team already has in motion.

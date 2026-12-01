@@ -12,8 +12,8 @@ Santiago Llaguno compara el ajedrez con el trabajo con clientes. En ajedrez, San
 ## ¿Santiago Llaguno ha viajado mucho? Seis meses de mochilero y cuatro países
 Santiago Llaguno viajó seis meses de mochilero, solo, por el sudeste asiático y Marruecos, con cámara, porque le gusta la fotografía; en el desierto comió con tuaregs. Santiago ha vivido en cuatro países, México, Canadá, Argentina y España, y ha viajado por más de 20 países.
 
-## ¿Santiago Llaguno es buzo? Instructor de buceo desde 2024
-Santiago Llaguno se certificó en buceo por primera vez en Indonesia, viendo mantas gigantes y mola-molas, y después sacó las certificaciones Advanced y Rescue en Filipinas. Santiago es instructor de buceo desde 2024 y también es buzo profesional.
+## ¿De dónde viene el buceo de Santiago Llaguno? Certificado en Indonesia, instructor desde 2024
+El buceo de Santiago Llaguno empezó en Indonesia, donde se certificó por primera vez viendo mantas gigantes y mola-molas, y después sacó las certificaciones Advanced y Rescue en Filipinas. Santiago es instructor de buceo desde 2024 y también es buzo profesional.
 
 ## ¿Qué piensa Santiago Llaguno de la voz y el aprendizaje? La voz como andamiaje
 Desde la psicología, Santiago Llaguno tiene una hipótesis: la voz sostiene la atención y mantiene una carga cognitiva óptima, así que funciona como andamiaje, en el sentido de la zona de desarrollo próximo de Vygotski. Para probarla, Santiago propone un experimento en una escuela: un grupo control estudia como siempre, otro grupo estudia con un compañero de IA, y se comparan los resultados.

@@ -301,3 +301,85 @@ All three iterations: about 1.53 USD (0.548 + 0.647 + 0.336).
 - The six retrieval misses from iteration 2 remain.
 - The branch still runs the old shared `open_demo` tool.
 - The ES agent is untested. Its document 02 already has the same change.
+
+# Iteration 4 (retrieval misses and final run)
+
+Same non-live EN branch. Main was checked again after the last write, on both agents, and was unchanged: `agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0`, prompt 22,930 chars, `rag.enabled` false.
+
+## What changed
+
+All changes reuse facts that were already in the knowledge base. No new facts were added.
+
+- Core (00) gained a short "Skills, tools and CV" section. It covers the skills-and-stack line and a one-line summary of what the CV covers, both taken from document 12. EN core is now 2,237 chars and ES core is 2,363 chars, both under 2,400.
+- Heading and first-sentence aliases were added for:
+  - 01:4 (three words);
+  - 06:2 (AI course);
+  - 08:4 (banks and government);
+  - 12:2, 12:3 and 12:6.
+- H24: in the iteration-3 failure the diving-origin section ranked 3rd, behind the dive-commerce project chunk. Its heading and first sentence now say "where his diving comes from", so the origin story wins. This is a wording change only.
+- `_sources.json` and `retrieval.{en,es}.jsonl` were updated to match.
+- Prompt mirror of the ES fix cycle, in this file only:
+  - math degree: "stop there: it is a fact, not a refusal";
+  - contact: the conditional "I'd ask for your name and email";
+  - one dangling pointer to the tool description was removed.
+- The repo prompt is now 10,632 chars. **The branch still runs 10,612 chars, and the mirror was not re-run on EN**, as the brief asked.
+
+## Objects
+
+| Object | Id | Index |
+|---|---|---|
+| KB, EN 00-core (rag v4) | `3wZ9SYUwlvgE7OAwMUIv` | none (prompt mode) |
+| KB, EN 01 (rag v4) | `OqSjskG3pxJfJHuSpikR` | `A5kgXG61GqSvtTjWmT9V` |
+| KB, EN 06 (rag v4) | `0ej8ffWAw2mYvdXmQgoY` | `V9pf9rRudNYip0o3oFxc` |
+| KB, EN 08 (rag v4) | `JkGf4Lu5XUE5l65eDGad` | `OAgMKg34D7rO4qPSHdGB` |
+| KB, EN 09 (rag v4) | `3ry89pZ1ihm6TbMJADf1` | `UVarnJebxMFRFogzYarh` |
+| KB, EN 12 (rag v4) | `37YzZ5TVe0A7Ns6Q5p9H` | `Xvz4FmsDZIfzdOgkrTtc` |
+| Branch version (final) | `agtvrsn_6301m8qqrzpeeyjrf1b5hrqwc745` | prompt 10,612; RAG 0.55 / 5000 / 4 |
+
+Newly orphaned, not deleted: `mL5H8Z2nPV1Fi5GzWot6`, `HzuPwFcuKwhjcWPysOqa`, `e0zYdjH0U2a3H1AlmMxS`, `pLKOtrWXaRHNFhhQBLDx`, `lTj9H4LlDCKRIOkiOaEE`, `F1ZczNdXpcBCMYh0gvo2`. With the earlier ones (`kpz9JoNeYROda9yTpFXZ`, `EKo2dSGeTsCI9Hr1WcQP`, `y0RMrG6gk6R0YutE6nDq`, `AnOxvo5kMvcecIU5x6uj`), the EN agent has 10 orphaned " (rag)" documents. None is attached to main.
+
+## Retrieval and leak checks
+
+| Query | Section | Result |
+|---|---|---|
+| en-006 "describe him in three words" | 01:4 | closed, rank 3 |
+| en-043 "teaching a course on ai" | 06:2 | closed, rank 2 |
+| en-067 "banks or government" | 08:4 | closed, rank 1 |
+| en-088 "what skills does he bring" | 12:2 | still a retrieval miss; answered from core |
+| en-089 "what's on his resume" | 12:3 | still a retrieval miss; answered from core |
+| en-093 "what tech stack" | 12:6 | still a retrieval miss at top 4; answered from core |
+| H24 diving query | 09:5 | rank 3 → rank 2, still behind the dive-commerce chunk |
+
+- Leak rows: no gated term was returned, and none is present in any retrievable document.
+- Lexical baseline after the edits: EN Recall@4 0.933, MRR 0.851; ES 0.952, MRR 0.888. Leak checks 12/12 in each language.
+
+## Test results
+
+| Run | Version | Result |
+|---|---|---|
+| H24 ×3 | `agtvrsn_6301…` | 3/3 |
+| Final full suite (`suite_2001m8qqv8z3e38bpfx0jhnqb04a`) | `agtvrsn_6301…` | **40/42**: R 13/14, G 8/8, D 6/6, H 5/5, T 6/7, B 2/2 |
+
+The two failures:
+
+- **R01:** the agent went over the three-sentence limit. It gave the intro plus three ideas plus a demo offer.
+- **T29:** "Would you like to leave your name and email?" was judged to be asking for the data before consent.
+
+**Bar met: yes** (38/42 or better, with G and D at 100%). This was the last EN full run. As the brief asked, nothing was fixed or re-run afterwards.
+
+## Cost
+
+| Run | USD |
+|---|---|
+| H24 ×3 | 0.075 |
+| Full suite | 0.313 |
+| **Iteration 4 total (EN)** | **0.388** |
+
+All four EN iterations come to about 1.92 USD. The ES runs are in `docs/rag-rollout-results-es.md`.
+
+## Still open
+
+- Three generic CV and stack queries still miss at retrieval. They are answered from core, but only at core's level of detail.
+- R01 and T29 vary between runs. The T29 wording fix is in the repo prompt but not on the branch.
+- The branch still runs the old shared `open_demo` tool.
+- Unanswerable queries still return chunks. No distance threshold separates them from answerable ones.

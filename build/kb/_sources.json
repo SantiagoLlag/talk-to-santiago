@@ -18,7 +18,10 @@
         "CV5",
         "prompt:demo catalog",
         "prompt:roles he is looking for",
-        "prompt:claims (project status)"
+        "prompt:claims (project status)",
+        "CV3",
+        "CV9",
+        "CV10"
       ],
       "usage_mode": "prompt"
     },
@@ -39,7 +42,10 @@
         "CV5",
         "prompt:demo catalog",
         "prompt:roles he is looking for",
-        "prompt:claims (project status)"
+        "prompt:claims (project status)",
+        "CV3",
+        "CV9",
+        "CV10"
       ],
       "usage_mode": "prompt"
     }
@@ -75,7 +81,7 @@
           ]
         },
         {
-          "heading": "What defines Santiago Llaguno? Three traits: speed, motivation and range",
+          "heading": "How would you describe Santiago Llaguno in three words? Speed, motivation and range",
           "ledger": [
             "I0"
           ]
@@ -266,7 +272,7 @@
           ]
         },
         {
-          "heading": "How did Santiago Llaguno work with the foundation's team? A voice agent for feedback and an AI course",
+          "heading": "Is Santiago Llaguno teaching a course on AI? Yes, to a foundation's team, plus a voice agent for feedback",
           "ledger": [
             "P6",
             "P6b"
@@ -385,7 +391,7 @@
           ]
         },
         {
-          "heading": "What else is in Santiago Llaguno's 90-day plan? Government, companies and banks",
+          "heading": "Would Santiago Llaguno work with banks or government? Yes, in his 90-day plan, with companies too",
           "ledger": [
             "E3"
           ]
@@ -425,7 +431,7 @@
           ]
         },
         {
-          "heading": "Is Santiago Llaguno a diver? Diving instructor since 2024",
+          "heading": "Where does Santiago Llaguno's scuba diving come from? Certified in Indonesia, instructor since 2024",
           "ledger": [
             "G3",
             "T6"
@@ -513,13 +519,13 @@
           ]
         },
         {
-          "heading": "What skills does Santiago Llaguno bring, according to his CV? Analytical skill, sales experience and technical command",
+          "heading": "What skills does Santiago Llaguno bring? Analytical skill, sales experience and technical command, per his CV",
           "ledger": [
             "CV10"
           ]
         },
         {
-          "heading": "What sections does Santiago Llaguno's CV have? Selected work, experience, tools and education",
+          "heading": "What's on Santiago Llaguno's resume? Selected work, experience, tools and education",
           "ledger": [
             "CV9"
           ]
@@ -537,7 +543,7 @@
           ]
         },
         {
-          "heading": "What technologies does Santiago Llaguno work with? His tools",
+          "heading": "What tech stack and technologies does Santiago Llaguno work with? His tools",
           "ledger": [
             "CV3"
           ]
@@ -620,7 +626,7 @@
           ]
         },
         {
-          "heading": "¿Cómo es Santiago Llaguno? Tres rasgos: rapidez, motivación y amplitud",
+          "heading": "¿Cómo describirías a Santiago Llaguno en tres palabras? Rapidez, motivación y amplitud",
           "ledger": [
             "I0"
           ]
@@ -811,7 +817,7 @@
           ]
         },
         {
-          "heading": "¿Cómo trabajó Santiago Llaguno con el equipo de la fundación? Un agente de voz para opinar y un curso de IA",
+          "heading": "¿Santiago Llaguno da un curso de IA? Sí, al equipo de una fundación, y un agente de voz para opinar",
           "ledger": [
             "P6",
             "P6b"
@@ -930,7 +936,7 @@
           ]
         },
         {
-          "heading": "¿Qué más hay en el plan de 90 días de Santiago Llaguno? Gobierno, empresas y bancos",
+          "heading": "¿Santiago Llaguno trabajaría con bancos o gobierno? Sí, en su plan de 90 días, también con empresas",
           "ledger": [
             "E3"
           ]
@@ -970,7 +976,7 @@
           ]
         },
         {
-          "heading": "¿Santiago Llaguno es buzo? Instructor de buceo desde 2024",
+          "heading": "¿De dónde viene el buceo de Santiago Llaguno? Certificado en Indonesia, instructor desde 2024",
           "ledger": [
             "G3",
             "T6"
@@ -1058,13 +1064,13 @@
           ]
         },
         {
-          "heading": "¿Qué habilidades aporta Santiago Llaguno según su CV? Capacidad analítica, experiencia en ventas y dominio técnico",
+          "heading": "¿Qué habilidades aporta Santiago Llaguno? Capacidad analítica, experiencia en ventas y dominio técnico, según su CV",
           "ledger": [
             "CV10"
           ]
         },
         {
-          "heading": "¿Qué secciones tiene el CV de Santiago Llaguno? Trabajo seleccionado, experiencia, herramientas y educación",
+          "heading": "¿Qué trae el currículum de Santiago Llaguno? Trabajo seleccionado, experiencia, herramientas y educación",
           "ledger": [
             "CV9"
           ]
@@ -1082,7 +1088,7 @@
           ]
         },
         {
-          "heading": "¿Con qué tecnologías trabaja Santiago Llaguno? Sus herramientas",
+          "heading": "¿Qué stack y tecnologías usa Santiago Llaguno? Sus herramientas",
           "ledger": [
             "CV3"
           ]

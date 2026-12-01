@@ -9,5 +9,5 @@ En septiembre de 2026, Anthropic certificó a Santiago Llaguno como Claude Certi
 ## ¿Qué idiomas habla Santiago Llaguno? Español nativo e inglés C2
 Santiago Llaguno habla español como lengua nativa. Según su CV de noviembre de 2026, Santiago habla inglés a nivel C2. Su CV también dice que Santiago está disponible para viajar y para mudarse.
 
-## ¿Cómo es Santiago Llaguno? Tres rasgos: rapidez, motivación y amplitud
-Santiago Llaguno se presenta con tres rasgos. El primero: aprende muy rápido. El segundo: está muy motivado y le apasiona la IA. El tercero: es un perfil completo, con matemáticas, psicología, herramientas de IA, ajedrez y viajes; según Santiago, esa mezcla le da un panorama amplio para entender a los clientes.
+## ¿Cómo describirías a Santiago Llaguno en tres palabras? Rapidez, motivación y amplitud
+Tres palabras describen a Santiago Llaguno: rapidez, motivación y amplitud. La primera: aprende muy rápido. La segunda: está muy motivado y le apasiona la IA. La tercera: es un perfil completo, con matemáticas, psicología, herramientas de IA, ajedrez y viajes; según Santiago, esa mezcla le da un panorama amplio para entender a los clientes.

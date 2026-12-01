@@ -3,8 +3,8 @@
 ## What did Santiago Llaguno build for a foundation? A budget and indicators platform with AI
 Santiago Llaguno worked with one of the largest foundations in Los Cabos, whose files were scattered and inconsistent. According to his CV, he designed and built a custom platform, with AI built in, that unifies the foundation's budget, income and expense files into a single reliable source. With it, the foundation's management and board reports went from hours to minutes, and custom tools create visuals and checks that flag when a figure doesn't add up. Santiago doesn't share the foundation's name or its figures.
 
-## How did Santiago Llaguno work with the foundation's team? A voice agent for feedback and an AI course
-While building the foundation's platform, Santiago Llaguno sent each new version together with a voice agent that explained the platform to the foundation's team and asked for their opinion, so he kept building with fresh feedback. Santiago also designed a course on AI applied to daily work, in eight sessions, and as of November 2026 he is teaching it to the foundation's staff.
+## Is Santiago Llaguno teaching a course on AI? Yes, to a foundation's team, plus a voice agent for feedback
+Santiago Llaguno designed a course on AI applied to daily work, in eight sessions, and as of November 2026 he is teaching it to the foundation's staff. While building the foundation's platform, Santiago also sent each new version together with a voice agent that explained the platform to the foundation's team and asked for their opinion, so he kept building with fresh feedback.
 
 ## What did Santiago Llaguno build at the Salesforce and Anthropic Build Day in Mexico City? A CRM briefing agent, August 2026
 In August 2026, Santiago Llaguno took part in the Salesforce and Anthropic Build Day LATAM in Mexico City. There he built an agent in Salesforce Agentforce that prepares a briefing for each customer using CRM data; the agent had a voice, sent the briefings by email, and Santiago ran cognitive load evals on it. For Santiago, the most valuable part of that Build Day was learning how to use the Salesforce agent builder.
