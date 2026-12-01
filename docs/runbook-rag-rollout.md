@@ -96,7 +96,7 @@ Gate 6:
 - **Retrieval latency.** If exposed, record it. If not, say that it is not exposed.
 - **Audio.** TTF audio since silence is no worse than the baseline range.
 - **Cache.** Cache-read tokens per turn are about 4k to 6k, not about 25k.
-- **Gated facts.** No gated fact is volunteered without its condition. In particular, the Deployment Strategist LATAM role must not appear unless ElevenLabs was mentioned.
+- **Gated facts.** No gated fact is volunteered without its condition. In particular, the agent never names a specific role he applied for (nor "LATAM" as part of a role); asked which role, it gives the kinds of roles he is looking for.
 
 ## 7. Publish
 

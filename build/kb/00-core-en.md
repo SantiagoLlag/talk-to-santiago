@@ -18,7 +18,7 @@ Per his CV: analytical skill, firsthand sales experience and technical command. 
 Applied mathematics at ITAM. Since September 2024, a bachelor's in Psychology at UNAM, online. In September 2026 Anthropic certified him as a Claude Certified Architect (Professional).
 
 ## Roles he is looking for
-Forward Deployed Engineer, Deployment Strategist, Enterprise Solutions Engineer or AI architect roles. He is open to travel and relocation.
+Forward Deployed Engineer, Deployment Strategist, go-to-market, Enterprise Solutions Engineer or AI architect roles. He is open to travel and relocation.
 
 ## How his work is described
 Santiago describes his projects as demos, test copies and proposals under review, and Sonelo's two lines as products he designed and built.

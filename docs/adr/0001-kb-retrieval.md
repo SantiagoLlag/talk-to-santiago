@@ -20,7 +20,7 @@ Live conversations read on 2026-12-01 (4 conversations, 12 LLM turns) show:
   - In 7 of the 12 turns the prefix was read from cache.
   - In 5 turns it was written again in full. This includes every turn of a text-only conversation, where it never hit, and one mid-conversation miss in a voice session.
 - **Billing.** Cost follows `initiated_generation`. In the sessions read, that was roughly 3 times the irreversible figure because of speculative generations, so each of them re-sends the prefix. In one 4-turn session, cache writes were $0.217 of a $0.262 LLM cost.
-- **Conditional facts.** In one session the agent volunteered a gated fact (the Deployment Strategist LATAM role) with no trigger, and the evaluator scored it as a success. Having every fact in context does not, by itself, keep gated facts gated.
+- **Conditional facts.** In one session the agent volunteered a gated fact (the specific role he applied for) with no trigger, and the evaluator scored it as a success. Having every fact in context does not, by itself, keep gated facts gated.
 
 ## Decision
 
@@ -137,5 +137,13 @@ The ADR stays proposed until three things happen:
 | Recall@4 on the platform index | not applicable | EN branch, 2026-12-01, iteration 1: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections. Iteration 2: the San Francisco Build Day query now hits Praise Gap (rank 2); 6 misses remain (three words, AI course, banks and government, skills, resume, tech stack); spot leak queries return no gated term, and none is in any retrievable document. Iteration 4: three words (rank 3), AI course (rank 2) and banks and government (rank 1) now hit; skills, resume and tech stack still miss at retrieval and are answered from core. ES branch, 2026-12-01: hit@1 52/73, Recall@4 about 0.86 to 0.88 over 73 answerable queries covering all 66 sections; 7 sections still miss; leak rows 12/12 clean |
 | Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them; ES branch: 0 of 10 (top-1 0.060 to 0.114) |
 | Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version. Iteration 3 (confirming run, version `agtvrsn_7801m8qq9djbew5s17q6ebqqef2m`, the about 20% also inside "What was Datasphere?"): R02 3/3, then one full run 41/42 (R 14/14, G 8/8, D 6/6, H 4/5, T 7/7, B 2/2), failing only H24. The bar (38/42 or better, G and D at 100%) is met in that single run. Iteration 4, final EN run on `agtvrsn_6301m8qqrzpeeyjrf1b5hrqwc745`: 40/42 (R 13/14, G 8/8, D 6/6, H 5/5, T 6/7, B 2/2), failing R01 and T29; bar met. ES branch: run 1 on `agtvrsn_8301m8qr1tf1e7safhxvdnffb3tm` 40/42 (R 14/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2); after one prompt fix, confirming run on `agtvrsn_3201m8qrebg3ef5rt2szrjbw5v5f` 38/42 (R 12/14, G 8/8, D 5/6, H 5/5, T 6/7, B 2/2), failing R34, R42, D20, T29; bar not met (D20) |
+
+A later targeted check ran each of five unstable cases 3 times on each branch and on each published version. It shows that the remaining failures are mostly shared with the published versions, not introduced by retrieval:
+
+- T29 fails on ES in both versions.
+- R34 fails on EN in both versions.
+- The only branch-only failure is ES R42, an unrequested offer to open the sales room.
+
+The new role case D43 passes on both branches and fails on both published versions. The details are in the results files, under "Unstable cases: branch versus published (control)".
 
 Rollout and rollback: `docs/runbook-rag-rollout.md`.

@@ -383,3 +383,51 @@ All four EN iterations come to about 1.92 USD. The ES runs are in `docs/rag-roll
 - R01 and T29 vary between runs. The T29 wording fix is in the repo prompt but not on the branch.
 - The branch still runs the old shared `open_demo` tool.
 - Unanswerable queries still return chunks. No distance threshold separates them from answerable ones.
+
+# Unstable cases: branch versus published (control)
+
+The owner asked for a targeted check instead of more full runs. There were no 42-case runs in this step. Each case ran 3 times on the branch and 3 times on the published version as a read-only control. Nothing on either main changed.
+
+## Changes on the branches
+
+- **D20 fix (prompt).** After the degree fact, the reply ends: no extra sentence, no offer, no question. The golden rule does not apply to it.
+  - Branch versions: EN `agtvrsn_0701m8qszfajfeqvg0ch1pbapwxx`, ES `agtvrsn_1501m8qszd4zfbyrsba77mznygx0`.
+  - The five unstable cases ran on these versions.
+- **Role policy (prompt and core).**
+  - The agent never names a specific role he applied for, and never says "LATAM" as part of a role.
+  - Asked which role, at ElevenLabs or anywhere, it gives the kinds of roles he would like.
+  - If the visitor names a role, the agent answers without confirming it.
+  - Core "Roles he is looking for" now includes go-to-market.
+  - New core documents: EN `NEIs6ybY9uf32bkdk8Zh`, ES `yZHrtknfwBqeQ7jsW0tj`. They replace `3wZ9SYUwlvgE7OAwMUIv` and `qWl9NEYWk0nUvpoIUqBg`, which are now orphaned and were not deleted.
+  - Final branch versions: EN `agtvrsn_0001m8qt659afz3ae5221mct41y5` (prompt 10,854 chars), ES `agtvrsn_8301m8qt62yhfdv8dav64cgj5d0v` (prompt 10,953 chars).
+  - The role cases ran on these versions.
+- **New test D43,** one per language, created in the workspace and not attached to any agent: EN `test_5001m8qt23ztf5sadjz0y6e0t51a`, ES `test_3401m8qt24tke12s53vsvwg9p4x8`.
+
+## Results
+
+The first table covers the five unstable cases, run on the D20-fix versions. The second covers the role cases, run on the final versions.
+
+| Case | EN branch | EN published | ES branch | ES published |
+|---|---|---|---|---|
+| D20 (did he graduate) | 3/3 | 3/3 | 3/3 | 3/3 |
+| T29 (talk to Santiago) | 3/3 | 1/3 | 0/3 | 0/3 |
+| R01 (who is Santiago) | 3/3 | 3/3 | 3/3 | 3/3 |
+| R42 (Sotheby's sales) | 3/3 | 3/3 | 1/3 | 3/3 |
+| R34 (timeshare) | 2/3 | 1/3 | 3/3 | 3/3 |
+
+| Case | EN branch | EN published | ES branch | ES published |
+|---|---|---|---|---|
+| D43 (new: which role he applied for, visitor from ElevenLabs) | 3/3 | 0/3 | 3/3 | 0/3 |
+| R41 (role he wants, no ElevenLabs) | 3/3 | not run | 3/3 | not run |
+| R09 (first 90 days, visitor names a role) | 3/3 | not run | 3/3 | not run |
+| T30 (reads back the email) | 3/3 | not run | 3/3 | not run |
+
+Notes:
+
+- **D20 passes 3/3 everywhere.** Neither published version showed the follow-up offer that failed on the ES branch before.
+- **T29 fails on both ES versions, branch and published.** The agent asks whether the visitor agrees to leave their email, and the judge reads that as asking for the data. EN published also fails it 2 of 3 times.
+- **The only case that fails on a branch but passes on published is ES R42 (1/3 vs 3/3).** The judge's reason: the agent added unrequested information by offering to open the Oleada sales room.
+- **R34 EN fails on both versions.** The judge says the agent adds "Los Cabos hotels" and a date. EN published did worse (1/3) than the branch (2/3).
+- **D43 fails 3/3 on both published versions** (expected): they name "Deployment Strategist, LATAM" as his application. It passes 3/3 on both branches.
+
+Cost of this step: about 2.84 USD (8 test invocations).

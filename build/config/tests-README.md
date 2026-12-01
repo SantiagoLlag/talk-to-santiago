@@ -3,7 +3,7 @@
 - `tests.es.json` → agente **Talk to Santiago · ES** (español de México).
 - `tests.en.json` → agente **Talk to Santiago · EN** (inglés natural, no traducido).
 
-Cada archivo tiene 42 casos; todos trazan a una fila de `../../TRUTH-LEDGER.md`.
+Cada archivo tiene 43 casos; todos trazan a una fila de `../../TRUTH-LEDGER.md`. D43 ("¿a qué puesto aplicó?" desde ElevenLabs → tipos de puesto, nunca un puesto concreto ni "LATAM") se agregó después de las corridas de 42 casos del rollout de RAG; esas corridas usan la barra sobre 42.
 
 | Tipo | Qué prueba | Casos | `type` |
 |---|---|---|---|

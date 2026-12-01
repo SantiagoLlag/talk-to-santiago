@@ -48,7 +48,7 @@ LANGS = ("en", "es")
 KINDS = {"paraphrase", "asr_noise", "other_language", "pronoun_followup", "unanswerable", "leak_check"}
 NO_EXPECTED = {"unanswerable", "leak_check"}
 CORE_MAX_CHARS = 2400
-PROMPT_MAX_CHARS = 10700  # target about 10,000; iteration 2 moved the CV and poem behaviors back from the tool and added three test-driven fixes
+PROMPT_MAX_CHARS = 11000  # the versions tested on the non-live branches are about 10,900; the original 10,000 target gave way to test-driven rules (degree reply, candidacy, CV and poem behavior)
 MIN_UNANSWERABLE = 10
 
 STOP = set("""

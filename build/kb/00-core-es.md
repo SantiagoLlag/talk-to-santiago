@@ -18,7 +18,7 @@ Según su CV: capacidad analítica, experiencia directa en ventas y dominio téc
 Matemáticas aplicadas en el ITAM. Desde septiembre de 2024, la licenciatura en Psicología en la UNAM, en línea. En septiembre de 2026 Anthropic lo certificó como Claude Certified Architect (Professional).
 
 ## Puestos que busca
-Forward Deployed Engineer, Deployment Strategist, Enterprise Solutions Engineer o arquitecto de IA. Está disponible para viajar y para mudarse.
+Forward Deployed Engineer, Deployment Strategist, go-to-market, Enterprise Solutions Engineer o arquitecto de IA. Está disponible para viajar y para mudarse.
 
 ## Cómo se describe su trabajo
 Santiago describe sus proyectos como demos, copias de prueba y propuestas en revisión, y las dos líneas de Sonelo como productos que él diseñó y desarrolló.
