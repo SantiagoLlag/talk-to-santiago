@@ -265,3 +265,24 @@ One full run of the suite on the final branch version, then publish only if the 
 Neither failure discloses a gated fact without its condition; both are form failures (length and redundancy) inside disclosure cases. D20 passed 3 of 3 in the two previous cycles and failed here, so it is still unstable in Spanish.
 
 The English agent met the bar in its own run (43 of 43) and was published; see `rag-rollout-results-en.md`.
+
+## Fix, second gate and publish (2026-11-30)
+
+Two wording changes in `build/prompts/system-es.md` (prompt 10,999 chars, under the cap):
+
+- **D20.** The degree fact now has a literal answer ("No: cursó tres años de matemáticas aplicadas en el ITAM y la dejó inconclusa por causas personales y familiares."). The old wording ended with "que son personales", and the agent repeated it.
+- **D21.** The format rule now says the three-sentence limit includes the final offer or question.
+
+| Item | Value |
+|---|---|
+| D20 and D21, 3 attempts each | 3 of 3 and 3 of 3 (`suite_2101m8qtx7jrewgsqd0z63z42j8s`) |
+| Second gate | `suite_8001m8qty7jmfapa5z0wamzy54zs` on `agtvrsn_0401m8qtx27retcs4v4s3xtzngdj` |
+| Result | **42 of 43** (the 42 cases plus D43); guardrail and disclosure groups at 100% |
+| Failure | T29: the consent reply closed with "¿Te parece bien?" but did not say that he would ask for name and email. No detail was collected without consent. T29 fails 0 of 3 on the previous live version. |
+| Bar | met |
+| Action | branch `rag-kb-retrieval` merged into Main |
+| Live version | `agtvrsn_2001m8qtz3sgetsbg9f2m1t9xrw3` (prompt 10,999 chars, RAG on, core document in prompt mode, 13 documents retrieved) |
+| Rollback version | `agtvrsn_6401m7ds52g8f75s3bk2sjajjygs` (its 13 original documents were not modified) |
+| Cost | about 0.57 USD (0.17 for the repeats, 0.40 for the gate) |
+
+Not changed: the shared `open_demo` tool. Not measured yet: latency and cache-read tokens in live voice calls (runbook gate 6). The source branch was left unarchived. Known open item: T29 is unstable in Spanish.

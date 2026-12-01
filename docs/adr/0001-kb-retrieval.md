@@ -1,6 +1,6 @@
 # ADR 0001: Retrieve the knowledge base instead of injecting it
 
-Status: accepted for EN (published 2026-11-30, version `agtvrsn_4201m8qtqd94fxkbdwsy7han39s0`); proposed for ES (branch `rag-kb-retrieval`, not deployed: the pre-publish gate failed)
+Status: accepted (published 2026-11-30: EN `agtvrsn_4201m8qtqd94fxkbdwsy7han39s0`, ES `agtvrsn_2001m8qtz3sgetsbg9f2m1t9xrw3`)
 Date: 2026-12-01
 
 ## Context
