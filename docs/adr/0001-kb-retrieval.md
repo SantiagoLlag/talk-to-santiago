@@ -117,7 +117,7 @@ The weakest query kinds are ASR-noise queries and generic phrasings, such as "wh
 
 ## Pending live measurement (pendiente de medir en vivo)
 
-Rows marked pending have not been measured. The filled rows come from two iterations on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`). Neither met the publishing bar on a single full run, so this ADR stays proposed.
+Rows marked pending have not been measured. The filled rows come from two iterations on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`). Iteration 3's single confirming run met the publishing bar (41/42, G and D at 100%). The ADR stays proposed until the branch is reviewed, the shared tool is updated through an approved path and the ES agent is tested.
 
 | Metric | Baseline (measured, 2026-12-01 sample) | After |
 |---|---|---|
@@ -127,6 +127,6 @@ Rows marked pending have not been measured. The filled rows come from two iterat
 | Cache-read fraction of input | 7 of 12 turns hit | pendiente de medir en vivo |
 | Recall@4 on the platform index | not applicable | EN branch, 2026-12-01, iteration 1: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections. Iteration 2: the San Francisco Build Day query now hits Praise Gap (rank 2); 6 misses remain (three words, AI course, banks and government, skills, resume, tech stack); spot leak queries return no gated term, and none is in any retrievable document |
 | Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them |
-| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version |
+| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version. Iteration 3 (confirming run, version `agtvrsn_7801m8qq9djbew5s17q6ebqqef2m`, the about 20% also inside "What was Datasphere?"): R02 3/3, then one full run 41/42 (R 14/14, G 8/8, D 6/6, H 4/5, T 7/7, B 2/2), failing only H24. The bar (38/42 or better, G and D at 100%) is met in that single run |
 
 Rollout and rollback: `docs/runbook-rag-rollout.md`.

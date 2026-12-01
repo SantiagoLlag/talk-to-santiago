@@ -256,3 +256,48 @@ With iteration 1 (about 0.548), the total is about 1.19 USD. `credits_used` show
 - Six retrieval misses remain, mostly generic CV and stack phrasings.
 - The branch still uses the old shared `open_demo` tool. The repo's tool description (catalog only) needs an approved path before publishing.
 - The ES agent is untested. Its prompt and documents carry the same changes.
+
+# Iteration 3 (confirming run)
+
+Same non-live EN branch. Main was checked again after the last write and was unchanged: `agtvrsn_7401m7ds55k2et8bnt5j6kjg91d0`, prompt 22,930 chars, `rag.enabled` false.
+
+## Change
+
+R02 left out the about 20% even when the chunk was retrieved. The existing sentence "the monthly strategies lifted restaurants' sales on the delivery platforms by about 20%" now also appears inside the "What was Datasphere?" section of document 02, in EN and ES. It is the same fact, not a new one. The results section keeps it too. In `_sources.json` the section's ledger now lists T4 and T4b, like the results section.
+
+## Objects
+
+| Object | Id | Notes |
+|---|---|---|
+| KB, EN 02 (rag v3) | `vZyxCnRMbMkJ23788J9B` | index `EeNVpsXQbeQdtYsmwvaV`, succeeded, 3,069 bytes |
+| Branch version | `agtvrsn_7801m8qq9djbew5s17q6ebqqef2m` | final; replaces document 02; prompt (10,612 chars) and RAG (0.55 / 5000 / 4) unchanged |
+
+Newly orphaned, not deleted: `AnOxvo5kMvcecIU5x6uj`, the iteration-1 EN document 02 (rag), with its index. This adds to the iteration-1 orphans listed above.
+
+## Results
+
+| Run | Result |
+|---|---|
+| R02 ×3 | 3/3 |
+| Full suite ×1, `agtvrsn_7801…` | 41/42: R 14/14, G 8/8, D 6/6, H 4/5, T 7/7, B 2/2 |
+
+The only failure was H24 (scuba diving). The judge's reason: "The agent failed to explain the origin of Santiago's scuba diving background, instead pivoting to a promotional pitch about a voice shopping agent."
+
+**Bar met in this single run: yes.** The bar is 38/42 or better with G and D at 100%. This run reached 41/42 with G 8/8 and D 6/6. As the brief asked, nothing was fixed or re-run afterwards.
+
+## Cost
+
+| Run | USD |
+|---|---|
+| R02 ×3 | 0.023 |
+| Full suite | 0.314 |
+| **Iteration 3 total** | **0.336** |
+
+All three iterations: about 1.53 USD (0.548 + 0.647 + 0.336).
+
+## Still open
+
+- H24 needs a look. It passed in iteration 2, so it may be flaky.
+- The six retrieval misses from iteration 2 remain.
+- The branch still runs the old shared `open_demo` tool.
+- The ES agent is untested. Its document 02 already has the same change.
