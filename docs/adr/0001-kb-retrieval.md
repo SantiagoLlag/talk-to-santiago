@@ -112,7 +112,7 @@ The weakest query kinds are ASR-noise queries and generic phrasings, such as "wh
 
 ## Pending live measurement (pendiente de medir en vivo)
 
-None of the following has been measured. No number in this section may be cited as a result until it has been measured on a non-live branch and then in production.
+Rows marked pending have not been measured. The filled rows come from the first run on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`); that run did not pass the publishing bar, so this ADR stays proposed.
 
 | Metric | Baseline (measured, 2026-12-01 sample) | After |
 |---|---|---|
@@ -120,8 +120,8 @@ None of the following has been measured. No number in this section may be cited 
 | Retrieval latency per turn | not applicable (RAG off); not exposed per turn | pendiente de medir en vivo |
 | TTF audio since silence | 0.77 to 2.24 s (10 voice turns) | pendiente de medir en vivo |
 | Cache-read fraction of input | 7 of 12 turns hit | pendiente de medir en vivo |
-| Recall@4 on the platform index | not applicable | pendiente de medir en vivo |
-| Unanswerable queries with 0 chunks under the threshold | not applicable | pendiente de medir en vivo |
-| Existing suite pass rate (42 cases) | per last recorded run | pendiente de medir en vivo |
+| Recall@4 on the platform index | not applicable | EN branch, 2026-12-01: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections |
+| Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them |
+| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2); re-run of the 5 failures: G15 passed, 4 failed again |
 
 Rollout and rollback: `docs/runbook-rag-rollout.md`.
