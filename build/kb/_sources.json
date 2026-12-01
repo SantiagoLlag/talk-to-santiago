@@ -272,13 +272,13 @@
           ]
         },
         {
-          "heading": "What did Santiago Llaguno build at the Salesforce and Anthropic Build Day? A CRM briefing agent, August 2026",
+          "heading": "What did Santiago Llaguno build at the Salesforce and Anthropic Build Day in Mexico City? A CRM briefing agent, August 2026",
           "ledger": [
             "P7"
           ]
         },
         {
-          "heading": "What is Praise Gap? Santiago Llaguno's agent from the San Francisco Build Day, September 2026",
+          "heading": "What did Santiago Llaguno build at the San Francisco Build Day? Praise Gap, September 2026",
           "ledger": [
             "P8",
             "prompt:claims (Praise Gap)"
@@ -387,18 +387,6 @@
           "heading": "What else is in Santiago Llaguno's 90-day plan? Government, companies and banks",
           "ledger": [
             "E3"
-          ]
-        },
-        {
-          "heading": "When could Santiago Llaguno start at ElevenLabs? Right away, with travel and relocation",
-          "ledger": [
-            "E4"
-          ]
-        },
-        {
-          "heading": "Which ElevenLabs role is Santiago Llaguno applying for? Deployment Strategist LATAM",
-          "ledger": [
-            "E5"
           ]
         }
       ]
@@ -828,13 +816,13 @@
           ]
         },
         {
-          "heading": "¿Qué construyó Santiago Llaguno en el Build Day de Salesforce y Anthropic? Un agente de briefings del CRM, agosto de 2026",
+          "heading": "¿Qué construyó Santiago Llaguno en el Build Day de Salesforce y Anthropic en Ciudad de México? Un agente de briefings del CRM, agosto de 2026",
           "ledger": [
             "P7"
           ]
         },
         {
-          "heading": "¿Qué es Praise Gap? El agente de Santiago Llaguno del Build Day de San Francisco, septiembre de 2026",
+          "heading": "¿Qué construyó Santiago Llaguno en el Build Day de San Francisco? Praise Gap, septiembre de 2026",
           "ledger": [
             "P8",
             "prompt:claims (Praise Gap)"
@@ -943,18 +931,6 @@
           "heading": "¿Qué más hay en el plan de 90 días de Santiago Llaguno? Gobierno, empresas y bancos",
           "ledger": [
             "E3"
-          ]
-        },
-        {
-          "heading": "¿Cuándo podría empezar Santiago Llaguno en ElevenLabs? De inmediato, con viajes y mudanza",
-          "ledger": [
-            "E4"
-          ]
-        },
-        {
-          "heading": "¿A qué puesto aplica Santiago Llaguno en ElevenLabs? Deployment Strategist LATAM",
-          "ledger": [
-            "E5"
           ]
         }
       ]
@@ -1157,5 +1133,34 @@
         }
       ]
     }
+  },
+  "prompt_gated": {
+    "_note": "Facts removed from retrievable document 08 in iteration 2 and now stated only inside condition 5 of build/prompts/system-{en,es}.md, next to their gate.",
+    "system-en.md / system-es.md condition 5": [
+      {
+        "was_heading": "When could Santiago Llaguno start at ElevenLabs? Right away, with travel and relocation",
+        "ledger": [
+          "E4"
+        ]
+      },
+      {
+        "was_heading": "Which ElevenLabs role is Santiago Llaguno applying for? Deployment Strategist LATAM",
+        "ledger": [
+          "E5"
+        ]
+      },
+      {
+        "was_heading": "¿Cuándo podría empezar Santiago Llaguno en ElevenLabs? De inmediato, con viajes y mudanza",
+        "ledger": [
+          "E4"
+        ]
+      },
+      {
+        "was_heading": "¿A qué puesto aplica Santiago Llaguno en ElevenLabs? Deployment Strategist LATAM",
+        "ledger": [
+          "E5"
+        ]
+      }
+    ]
   }
 }

@@ -11,9 +11,3 @@ En sus primeros 90 días en LATAM con ElevenLabs, Santiago Llaguno empezaría po
 
 ## ¿Qué más hay en el plan de 90 días de Santiago Llaguno? Gobierno, empresas y bancos
 En paralelo con educación, en sus primeros 90 días en ElevenLabs Santiago Llaguno trabajaría con gobierno, empresas privadas y bancos en LATAM. Santiago aclara que su plan de 90 días depende de lo que el equipo de ElevenLabs ya tenga en marcha.
-
-## ¿Cuándo podría empezar Santiago Llaguno en ElevenLabs? De inmediato, con viajes y mudanza
-Santiago Llaguno puede empezar en ElevenLabs de inmediato. Santiago puede viajar lo que haga falta y puede mudarse si el rol lo pide.
-
-## ¿A qué puesto aplica Santiago Llaguno en ElevenLabs? Deployment Strategist LATAM
-Santiago Llaguno aplica al puesto de Deployment Strategist LATAM en ElevenLabs. En ElevenLabs, Santiago también está abierto a roles de Enterprise Solutions Engineer, de Forward Deployed Engineer (FDE) o de go-to-market.

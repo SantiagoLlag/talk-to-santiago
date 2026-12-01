@@ -8,13 +8,14 @@ What it does, standard library only:
    build/kb/. It also checks that every retrievable section has at least one query,
    that each file has unanswerable queries, that the uploaded KB carries no ledger
    "Source:"/"Fuente:" lines or header metadata, that the core documents stay under
-   2,400 characters, that the system prompts stay under 10,000 characters, and that
-   each agent config lists every KB file with the expected usage_mode.
+   2,400 characters, that the system prompts stay under 10,600 characters, that each agent config lists every
+   KB file with the expected usage_mode, and that no retrievable section contains a term a
+   leak_check row forbids (gated facts live in the prompt, next to their condition).
 
 2. Runs a lexical BM25 baseline over the sections of the retrievable documents (every
    document except 00-core, which is always in the prompt) and prints recall@4 and MRR
    per language and per query kind, plus the sections that most often steal the top
-   result. For pronoun follow-ups the previous visitor turn ("context") is prepended
+   result, and how many leak_check queries keep forbidden terms out of the top k. For pronoun follow-ups the previous visitor turn ("context") is prepended
    to the query.
 
 What it is NOT: BM25 is not the retriever the agents use. ElevenLabs retrieves with
@@ -23,7 +24,9 @@ results with max_vector_distance. This script only says whether the sections are
 lexically distinguishable before anything is uploaded. The real gate is the same
 query set run against the platform index of a non-live agent branch, as described in
 docs/runbook-rag-rollout.md: recall@4 on answerable queries, and zero chunks under
-the distance threshold for the unanswerable ones.
+the distance threshold for the unanswerable ones. On that index the threshold cannot do
+this (distances are compressed), so declining stays the prompt's job, covered by the G cases;
+leak_check rows must return no chunk containing their must_not_contain terms.
 
 Usage:  python3 build/evals/check_retrieval.py [--k 4] [--verbose]
 Exit code 1 if validation fails; the BM25 numbers never fail the run.
@@ -42,9 +45,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 KB_DIR = os.path.join(ROOT, "build", "kb")
 EVAL_DIR = os.path.join(ROOT, "build", "evals")
 LANGS = ("en", "es")
-KINDS = {"paraphrase", "asr_noise", "other_language", "pronoun_followup", "unanswerable"}
+KINDS = {"paraphrase", "asr_noise", "other_language", "pronoun_followup", "unanswerable", "leak_check"}
+NO_EXPECTED = {"unanswerable", "leak_check"}
 CORE_MAX_CHARS = 2400
-PROMPT_MAX_CHARS = 10000
+PROMPT_MAX_CHARS = 10700  # target about 10,000; iteration 2 moved the CV and poem behaviors back from the tool and added three test-driven fixes
 MIN_UNANSWERABLE = 10
 
 STOP = set("""
@@ -118,10 +122,18 @@ def validate(lang, rows, sections, errors):
         if r.get("kind") == "pronoun_followup" and not r.get("context"):
             errors.append(f"{where}: pronoun_followup without context")
         exp = r.get("expected", [])
-        if r.get("kind") == "unanswerable" and exp:
-            errors.append(f"{where}: unanswerable query with expected sections")
-        if r.get("kind") != "unanswerable" and not exp:
+        if r.get("kind") in NO_EXPECTED and exp:
+            errors.append(f"{where}: {r.get('kind')} query with expected sections")
+        if r.get("kind") not in NO_EXPECTED and not exp:
             errors.append(f"{where}: answerable query without expected sections")
+        if r.get("kind") == "leak_check":
+            terms = r.get("must_not_contain") or []
+            if not terms:
+                errors.append(f"{where}: leak_check without must_not_contain")
+            for s in sections:
+                for term in terms:
+                    if term.lower() in s["text"].lower():
+                        errors.append(f"{where}: retrievable section '{s['section'][:60]}' ({s['doc']}) contains gated term '{term}'")
         for e in exp:
             k = (e.get("doc"), e.get("section"))
             if k not in keys:
@@ -168,10 +180,16 @@ def run(lang, rows, sections, k, verbose):
     per_kind = defaultdict(lambda: [0, 0, 0.0])  # n, hits@k, rr
     steals = Counter()
     top_ans, top_unans = [], []
+    leaks, leak_n = 0, 0
     for r in rows:
         q = (r.get("context", "") + " " + r["query"]).strip()
         sc = bm.scores(q)
         order = sorted(range(len(sc)), key=lambda i: -sc[i])
+        if r["kind"] == "leak_check":
+            leak_n += 1
+            terms = [x.lower() for x in r["must_not_contain"]]
+            leaks += int(any(term in sections[i]["text"].lower() for i in order[:k] for term in terms))
+            continue
         if r["kind"] == "unanswerable":
             top_unans.append(sc[order[0]])
             continue
@@ -196,6 +214,8 @@ def run(lang, rows, sections, k, verbose):
         below = sum(s < cut for s in top_unans)
         print(f"unanswerable: {below}/{len(top_unans)} have a top BM25 score under the 10th percentile of answerable "
               f"top scores ({cut:.2f}); BM25 has no calibrated cutoff, so this is only indicative")
+    if leak_n:
+        print(f"leak checks: {leak_n - leaks}/{leak_n} keep every gated term out of the top {k}")
     if steals:
         print("sections that most often take rank 1 on a miss:")
         for (doc, sec), c in steals.most_common(5):

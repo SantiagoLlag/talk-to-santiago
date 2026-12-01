@@ -1,6 +1,6 @@
 # Santiago Llaguno: lo esencial
 
-Santiago Llaguno es un Forward Deployed Engineer mexicano, fundador de Sonelo, que diseña y construye agentes de voz e IA desde Los Cabos, Baja California Sur, México.
+Santiago Llaguno es un Forward Deployed Engineer mexicano que fundó Sonelo en enero de 2026, donde diseña y construye agentes de voz e IA desde Los Cabos, Baja California Sur, México.
 
 ## Trayectoria
 - 2017: primer trabajo, en la startup Right Source, automatizando con código el formato de documentos.

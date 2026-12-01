@@ -25,22 +25,23 @@ Live conversations read on 2026-12-01 (4 conversations, 12 LLM turns) show:
 ## Decision
 
 1. **Always-present core.** Add a short core document per language, `00-core-{en,es}.md`, under 2,400 characters, in `usage_mode: prompt`. It holds:
-   - the identity line;
+   - the identity line, which carries that he founded Sonelo in January 2026, so the opener states it;
    - the career timeline;
    - education and certification;
    - the roles he is looking for;
    - how his work is described;
    - what can be opened on the page.
-2. **Retrieve the rest.** Rewrite the other 13 documents per language as self-contained "question? answer" sections of about 300 to 600 characters, with the same 68 sections in EN and ES. Put them in `usage_mode: auto`.
+2. **Retrieve the rest.** Rewrite the other 13 documents per language as self-contained "question? answer" sections of about 300 to 600 characters, with the same 66 sections in EN and ES (68 before iteration 2 moved the two candidacy sections into the prompt). Put them in `usage_mode: auto`.
    - Ledger `Source:` lines and header metadata are no longer uploaded. That traceability now lives in `build/kb/_sources.json`.
    - The "claims you don't make" list became positive facts inside the relevant sections.
 3. **Turn on RAG** with these settings:
    - `multilingual_e5_large_instruct`;
    - 4 chunks, `max_documents_length` 5,000;
-   - `max_vector_distance` 0.55. This is a starting value that still has to be calibrated (see the runbook).
+   - `max_vector_distance` 0.55. It cannot gate unanswerable queries on this index: measured on 2026-12-01, the distances are compressed (top-1 from 0.046 to 0.116 for answerable queries and from 0.075 to 0.118 for unanswerable ones), so no value separates them. 0.55 sits above every observed distance and keeps recall intact. Declining what the knowledge does not hold is the prompt's job, covered by the G cases.
 4. **Prompt and tool description.**
    - Rewrite each system prompt to under 10,000 characters, keeping EN and ES structurally identical.
-   - Move the demo catalog into the `open_demo` tool description, which is identical in both configs.
+   - Move the demo catalog into the `open_demo` tool description, which is identical in both configs. The CV and poem behaviors (describe the poem before opening it; how to handle "read me the CV") stay in the prompt's open_demo section, so the tool carries only the catalog. Iteration 2 moved them back because a branch test cannot change the shared tool.
+   - The prompts end at 10,612 (EN) and 10,693 (ES) characters, about 600 to 700 over the 10,000 target. The last 110 or so came from the iteration-2 fix cycle: the opener keeps the Sonelo date, the about 20% at Datasphere is not a client number, and the health decline does not point to his psychology studies.
    - Replace the "call first" and "say it's open" wording with a single rule: announce in the future tense, call the tool in the same turn, and say nothing after it.
 5. **What stays in the prompt.** The five conditional disclosures stay in the prompt, with their exact triggers.
    - **Prompt only.** Four of them are not in the KB:
@@ -50,7 +51,7 @@ Live conversations read on 2026-12-01 (4 conversations, 12 LLM turns) show:
      - the Praise Gap test-run results.
 
      If they were retrievable, a nearby query would put the fact in front of the model without its trigger, and the live sample shows the gate is already fragile.
-   - **Gate in the prompt, content in the KB.** The ElevenLabs candidacy is the exception. Its content (why ElevenLabs, the 90-day plan, the role) stays in retrievable document 08, because the agent needs it to answer once the condition is met. Only the gate is in the prompt. This is the main leakage risk of the change.
+   - **Candidacy: gated facts in the prompt, the rest in the KB.** Iteration 1 kept the whole candidacy in retrievable document 08, with only the gate in the prompt. On the branch, the chunk with the role and the start date came back for platform questions, "when can he start", "what skills does he bring" and the salary, visa and other-applications queries, and T30 and G15 volunteered it. Iteration 2 moved the two gated sections (when he could start; which ElevenLabs role) into condition 5 of the prompt, next to their gate. Document 08 keeps "why AI", "why ElevenLabs" and the 90-day plan, which the condition also covers but which are harmless if retrieved. `leak_check` rows in the retrieval set fail validation if a gated term reappears in any retrievable section.
 
 ## The strongest case for the previous design
 
@@ -69,7 +70,7 @@ Why it did not hold:
 
   A cache write of about 25k tokens at about $2.75/M is roughly 12 times a cache read, so each miss costs the price of many hits.
 - **The prompt was doing the KB's job badly.** About 23k characters of rules mixed with facts and blacklists made the rules that matter less salient. TTS-H-06, the agent claiming a demo is open before calling the tool, is one symptom. The blacklist also listed false claims next to true ones.
-- **The miss risk can be measured before going live.** A retrieval set (`build/evals/retrieval.{en,es}.jsonl`, 112 queries per language) covers all 68 sections. A gate on the real platform index comes before publishing.
+- **The miss risk can be measured before going live.** A retrieval set (`build/evals/retrieval.{en,es}.jsonl`, 126 queries per language, 12 of them leak checks) covers all 66 sections. A gate on the real platform index comes before publishing.
 
 ## Measurements from the files
 
@@ -80,25 +81,29 @@ Why it did not hold:
 
 | Per turn | EN before | EN after | ES before | ES after |
 |---|---|---|---|---|
-| System prompt, chars (tokens) | 22,930 (5,732) | 9,942 (2,486) | 23,005 (5,751) | 9,997 (2,499) |
-| Tool definition | 2,362 (590) | 2,924 (731) | 2,362 (590) | 2,924 (731) |
-| KB in prompt | 42,822 (10,706) | 1,844 (461) | 39,417 (9,854) | 1,952 (488) |
+| System prompt, chars (tokens) | 22,930 (5,732) | 10,612 (2,653) | 23,005 (5,751) | 10,693 (2,673) |
+| Tool definition | 2,362 (590) | 2,721 (680) | 2,362 (590) | 2,721 (680) |
+| KB in prompt | 42,822 (10,706) | 1,861 (465) | 39,417 (9,854) | 1,968 (492) |
 | Retrieved KB (max) | 0 | 5,000 (1,250) | 0 | 5,000 (1,250) |
-| Static block B, tokens | 17,028 | 4,928 (−71%) | 16,196 | 4,968 (−69%) |
-| Cum(10) | 175,820 | 54,810 (−69%) | 167,495 | 55,218 (−67%) |
-| Cum(20) | 362,140 | 120,120 (−67%) | 345,490 | 120,935 (−65%) |
-| Cum(40) | 766,280 | 282,240 (−63%) | 732,980 | 283,870 (−61%) |
+| Static block B, tokens | 17,028 | 5,048 (−70%) | 16,196 | 5,096 (−69%) |
+| Cum(10) | 175,820 | 56,020 (−68%) | 167,495 | 56,490 (−66%) |
+| Cum(20) | 362,140 | 122,540 (−66%) | 345,490 | 123,480 (−64%) |
+| Cum(40) | 766,280 | 287,080 (−63%) | 732,980 | 288,960 (−61%) |
+
+Re-measured after iteration 2. On the test branch the tool is still the old shared one (2,362 characters), so the branch's static block is about 4,960 tokens including the full retrieval.
 
 These are estimates from the files. The live tokenizer counted the "before" prefix at about 23k to 26k tokens, not 17k, so the absolute values are low. The ratio is the useful part.
 
-The tool definition grows by about 560 characters because it now carries the demo catalog and the CV and poem behaviors. That text used to be in the prompt.
+The tool definition grows by about 360 characters because it now carries the demo catalog. The CV and poem behaviors moved back into the prompt in iteration 2.
 
 Lexical baseline: `python3 build/evals/check_retrieval.py`. This uses BM25, not the platform retriever.
 
 | Language | Recall@4 | MRR |
 |---|---|---|
-| EN | 0.941 | 0.846 |
-| ES | 0.941 | 0.882 |
+| EN | 0.913 | 0.828 |
+| ES | 0.933 | 0.875 |
+
+After iteration 2 (126 queries per language, including the new CV queries; leak checks are scored apart: 12/12 keep gated terms out of the top 4 in each language).
 
 The weakest query kinds are ASR-noise queries and generic phrasings, such as "what tech stack" or "qué trae su currículum".
 
@@ -112,7 +117,7 @@ The weakest query kinds are ASR-noise queries and generic phrasings, such as "wh
 
 ## Pending live measurement (pendiente de medir en vivo)
 
-Rows marked pending have not been measured. The filled rows come from the first run on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`); that run did not pass the publishing bar, so this ADR stays proposed.
+Rows marked pending have not been measured. The filled rows come from two iterations on a non-live branch of the EN agent (`docs/rag-rollout-results-en.md`). Neither met the publishing bar on a single full run, so this ADR stays proposed.
 
 | Metric | Baseline (measured, 2026-12-01 sample) | After |
 |---|---|---|
@@ -120,8 +125,8 @@ Rows marked pending have not been measured. The filled rows come from the first 
 | Retrieval latency per turn | not applicable (RAG off); not exposed per turn | pendiente de medir en vivo |
 | TTF audio since silence | 0.77 to 2.24 s (10 voice turns) | pendiente de medir en vivo |
 | Cache-read fraction of input | 7 of 12 turns hit | pendiente de medir en vivo |
-| Recall@4 on the platform index | not applicable | EN branch, 2026-12-01: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections |
+| Recall@4 on the platform index | not applicable | EN branch, 2026-12-01, iteration 1: 0.913 (MRR 0.820), 69 answerable queries, 62 of 68 sections hit; platform chunks span 1 to 5 sections. Iteration 2: the San Francisco Build Day query now hits Praise Gap (rank 2); 6 misses remain (three words, AI course, banks and government, skills, resume, tech stack); spot leak queries return no gated term, and none is in any retrievable document |
 | Unanswerable queries with 0 chunks under the threshold | not applicable | EN branch, 2026-12-01: 0 of 10 at 0.55; distances are compressed (unanswerable top-1 0.075 to 0.118 vs answerable 0.046 to 0.116), so no threshold separates them |
-| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2); re-run of the 5 failures: G15 passed, 4 failed again |
+| Existing suite pass rate (42 cases) | no full 42-case run recorded on the live version (last run: 3/3 partial) | EN branch, 2026-12-01, iteration 1: 37/42 (R 12/14, G 7/8, D 6/6, H 4/5, T 6/7, B 2/2). Iteration 2 full run: 39/42 (R 12/14, G 7/8, D 6/6, H 5/5, T 7/7, B 2/2), failing R01, R02, G18. After one prompt fix, each failing case ×3: R01 3/3, G18 3/3, R02 1/3 (it leaves out the about 20% although the chunk is retrieved); no full run on that version |
 
 Rollout and rollback: `docs/runbook-rag-rollout.md`.

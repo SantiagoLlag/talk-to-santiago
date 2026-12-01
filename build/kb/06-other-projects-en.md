@@ -6,11 +6,11 @@ Santiago Llaguno worked with one of the largest foundations in Los Cabos, whose 
 ## How did Santiago Llaguno work with the foundation's team? A voice agent for feedback and an AI course
 While building the foundation's platform, Santiago Llaguno sent each new version together with a voice agent that explained the platform to the foundation's team and asked for their opinion, so he kept building with fresh feedback. Santiago also designed a course on AI applied to daily work, in eight sessions, and as of November 2026 he is teaching it to the foundation's staff.
 
-## What did Santiago Llaguno build at the Salesforce and Anthropic Build Day? A CRM briefing agent, August 2026
+## What did Santiago Llaguno build at the Salesforce and Anthropic Build Day in Mexico City? A CRM briefing agent, August 2026
 In August 2026, Santiago Llaguno took part in the Salesforce and Anthropic Build Day LATAM in Mexico City. There he built an agent in Salesforce Agentforce that prepares a briefing for each customer using CRM data; the agent had a voice, sent the briefings by email, and Santiago ran cognitive load evals on it. For Santiago, the most valuable part of that Build Day was learning how to use the Salesforce agent builder.
 
-## What is Praise Gap? Santiago Llaguno's agent from the San Francisco Build Day, September 2026
-On September 19, 2026, Santiago Llaguno took part in the Claude Build Day in San Francisco, built around Claude Fable 5.1, and built "Praise Gap" on his own. Praise Gap is an agent for small businesses: you give it a business and its city, and within a few minutes it tells you what customers praise about that business's closest competitors on Google Maps that nobody says about the business itself. Every claim quotes a review word for word. Praise Gap does not measure satisfaction, raise ratings or do margin analysis.
+## What did Santiago Llaguno build at the San Francisco Build Day? Praise Gap, September 2026
+At the San Francisco Build Day, the Claude Build Day on September 19, 2026, built around Claude Fable 5.1, Santiago Llaguno built "Praise Gap" on his own. Praise Gap is an agent for small businesses: you give it a business and its city, and within a few minutes it tells you what customers praise about that business's closest competitors on Google Maps that nobody says about the business itself. Every claim quotes a review word for word. Praise Gap does not measure satisfaction, raise ratings or do margin analysis.
 
 ## How does Praise Gap avoid making things up? A refuting second context and a quote checker
 In Praise Gap, the agent Santiago Llaguno built at the San Francisco Build Day in September 2026, a second context of the same model tries to knock down every claim without having seen how the claims were written. Then a 40-line script checks that every quote appears word for word in the evidence. Anything that fails either check is dropped and stays in a visible log.
