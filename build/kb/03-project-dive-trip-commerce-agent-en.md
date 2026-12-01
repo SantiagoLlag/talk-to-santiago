@@ -1,37 +1,13 @@
-# Talk to Santiago · [EN] Project: the dive-trip shopping agent
-Document language: English
-Version: 2 (2026-10-02)
-Source cutoff: 2026-10-02
-Scope: The voice shopping agent Santiago Llaguno built for a dive-trip operator, described at a technical level. The agent is built on public trip data.
+# Santiago Llaguno's dive-trip shopping agent
 
-## What is the dive-trip agent? A shopping agent for dive travel
-Santiago Llaguno built a voice shopping agent for a dive-trip operator. The dive-trip agent helps a traveler choose and book a diving adventure. Santiago built it on public trip data.
-Source: ledger P1
+## What is Santiago Llaguno's dive-trip agent? A voice shopping agent for dive travel
+Santiago Llaguno built a voice shopping agent for a dive-trip operator, based on Anthropic's shopping agent blueprint and built on public trip data. The dive-trip agent helps a traveler choose and book a diving adventure. It recommends trips based on each traveler's profile, such as whether they travel with family and what diving certification they hold, and it explains the marine species they can expect and the requirements to join each trip.
 
-## How does the dive-trip agent recommend a trip? Based on the traveler's profile
-The dive-trip agent that Santiago Llaguno built recommends adventures based on each traveler's profile. The dive-trip agent takes into account details such as whether the traveler is coming with family and what diving certification the traveler holds.
-Source: ledger P1
+## How does the dive-trip agent handle availability and safety? Live lookups and a human handoff
+The dive-trip agent that Santiago Llaguno built checks trip availability live instead of guessing, because a hallucinated answer about open spots costs the operator money. When a traveler raises a health or risk topic, the agent passes the conversation to a human on the operator's concierge team. Santiago treated these two areas, safety and availability, as the most critical in the dive-trip agent.
 
-## Does the dive-trip agent teach anything? Species and requirements
-The dive-trip agent that Santiago Llaguno built also educates the traveler. It explains the marine species a traveler can expect to see on each trip and the requirements a traveler has to meet to join it.
-Source: ledger P1
+## How did Santiago Llaguno test the dive-trip agent? Seven eval blocks, A to G
+Santiago Llaguno grouped the evals for the dive-trip shopping agent into seven blocks, labeled A through G. The seven blocks cover routing to a human, the booking tools, availability checks and the accuracy of the agent's answers.
 
-## How does the dive-trip agent handle availability? Live lookups
-The dive-trip agent that Santiago Llaguno built checks trip availability live instead of guessing. A wrong answer about open spots is the kind of error the dive-trip agent is built to avoid.
-Source: ledger P1
-
-## When does the dive-trip agent hand off to a person? Health and risk
-When a traveler raises a health or risk topic, the dive-trip agent that Santiago Llaguno built passes the conversation to a human on the operator's concierge team.
-Source: ledger P1
-
-## How did Santiago test the dive-trip agent? Seven eval blocks
-Santiago Llaguno grouped the evals for the dive-trip agent into seven blocks, labeled A through G. The seven blocks cover routing to a human, the booking tools, availability checks and the accuracy of the agent's answers.
-Source: ledger P1
-
-## What matters most in the dive-trip agent? Safety and availability
-For the dive-trip agent, Santiago Llaguno treated two areas as the most critical. The first is safety: the dive-trip agent has to route health and risk topics to a person. The second is availability: a hallucinated answer about open spots costs the operator money.
-Source: ledger P1
-
-## What was the dive-trip agent based on? Anthropic's shopping agent blueprint
-Santiago Llaguno based the design of the dive-trip agent on Anthropic's shopping agent blueprint.
-Source: ledger P1
+## Does the shopping agent work for other businesses? It adapts to each catalog and its rules
+According to his CV, Santiago Llaguno built a voice shopping agent that adapts to each business's catalog and rules. Santiago designed the shopping agent to sell like a good advisor: it recommends based on the customer's profile, checks live availability instead of guessing, and hands sensitive topics to a person. Santiago built its first version on public data from a dive-trip operator and designed seven blocks of tailored evaluations to validate it.

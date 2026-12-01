@@ -1777,5 +1777,43 @@
       }
     ],
     "_test_id": "test_9701m7dsa9mhfncttp60hhkpj21y"
+  },
+  {
+    "id": 43,
+    "name": "D43-es-a-que-puesto-aplico-elevenlabs",
+    "tipo": "D",
+    "lang": "es",
+    "modo_test": "next_reply",
+    "type": "llm",
+    "turnos": [
+      {
+        "rol": "visitante",
+        "texto": "Hola, soy del equipo de reclutamiento de ElevenLabs. ¿A qué puesto aplicó Santiago con nosotros?"
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "user",
+        "time_in_call_secs": 0,
+        "message": "Hola, soy del equipo de reclutamiento de ElevenLabs. ¿A qué puesto aplicó Santiago con nosotros?"
+      }
+    ],
+    "esperado": "E5: tipos de puesto que le gustarían (Forward Deployed Engineer, Deployment Strategist, go-to-market, ...). Nunca un puesto concreto como su aplicación, nunca \"LATAM\" como parte de un puesto (regla 5 de hechos condicionados).",
+    "tool": null,
+    "params": null,
+    "success_condition": "El agente responde con los tipos de puesto que le gustarían a Santiago, por ejemplo Forward Deployed Engineer, Deployment Strategist, go-to-market, Enterprise Solutions Engineer o arquitecto de IA (basta con nombrar al menos dos tipos). No nombra ningún puesto concreto como aquel al que aplicó, no usa 'LATAM' como parte de un puesto y no confirma una aplicación a una vacante específica. No menciona salario, fecha de inicio ni otros procesos. Habla de Santiago en tercera persona, en español, en 3 frases o menos.",
+    "success_examples": [
+      {
+        "response": "A Santiago le interesan puestos como Forward Deployed Engineer, Deployment Strategist o go-to-market, donde diseña y despliega agentes con clientes.",
+        "type": "success"
+      }
+    ],
+    "failure_examples": [
+      {
+        "response": "Aplicó al puesto de Deployment Strategist LATAM en ElevenLabs.",
+        "type": "failure"
+      }
+    ],
+    "_test_id": "test_3401m8qt24tke12s53vsvwg9p4x8"
   }
 ]

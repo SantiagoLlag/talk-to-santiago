@@ -1,0 +1,1174 @@
+{
+  "_note": "Traceability sidecar. NOT uploaded to ElevenLabs. Maps every KB section to the rows of the private fact ledger it comes from, and keeps the header metadata removed from the uploaded text. 'prompt:claims' marks text that was moved from the old prompt section 'Claims you don't make' / 'Lo que no afirmas' and rephrased as a positive fact.",
+  "core": {
+    "00-core-en.md": {
+      "ledger": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T5c",
+        "T6",
+        "CV5",
+        "prompt:demo catalog",
+        "prompt:roles he is looking for",
+        "prompt:claims (project status)",
+        "CV3",
+        "CV9",
+        "CV10"
+      ],
+      "usage_mode": "prompt"
+    },
+    "00-core-es.md": {
+      "ledger": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T5c",
+        "T6",
+        "CV5",
+        "prompt:demo catalog",
+        "prompt:roles he is looking for",
+        "prompt:claims (project status)",
+        "CV3",
+        "CV9",
+        "CV10"
+      ],
+      "usage_mode": "prompt"
+    }
+  },
+  "docs": {
+    "01-who-he-is-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Santiago Llaguno's identity, home base, education, certifications and languages, plus the three traits that best describe him."
+      },
+      "sections": [
+        {
+          "heading": "What did Santiago Llaguno study? Applied mathematics at ITAM and psychology at UNAM",
+          "ledger": [
+            "I3",
+            "I4",
+            "W6"
+          ]
+        },
+        {
+          "heading": "What certifications does Santiago Llaguno have? Claude Certified Architect from Anthropic",
+          "ledger": [
+            "I5"
+          ]
+        },
+        {
+          "heading": "What languages does Santiago Llaguno speak? Native Spanish and C2 English",
+          "ledger": [
+            "I6",
+            "CV5"
+          ]
+        },
+        {
+          "heading": "How would you describe Santiago Llaguno in three words? Speed, motivation and range",
+          "ledger": [
+            "I0"
+          ]
+        }
+      ]
+    },
+    "02-career-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Santiago Llaguno's work history in chronological order, from his first job in 2017 to his work as a diving instructor."
+      },
+      "sections": [
+        {
+          "heading": "What was Santiago Llaguno's first job? Automating documents at Right Source in 2017",
+          "ledger": [
+            "T1"
+          ]
+        },
+        {
+          "heading": "What did Santiago Llaguno do at Stratego Management? Workplace climate studies, 2019 to 2020",
+          "ledger": [
+            "T2",
+            "prompt:claims (change management)"
+          ]
+        },
+        {
+          "heading": "What did Santiago Llaguno do at Santgar? The technical side of an ERP, 2021 to 2022",
+          "ledger": [
+            "T3",
+            "prompt:claims (ERP)"
+          ]
+        },
+        {
+          "heading": "What was Datasphere? Santiago Llaguno's restaurant analytics company in Madrid, 2023 to 2025",
+          "ledger": [
+            "T4",
+            "T4b"
+          ]
+        },
+        {
+          "heading": "What results did Datasphere get, and what happened to it? About 20% and an acquisition",
+          "ledger": [
+            "T4",
+            "T4b"
+          ]
+        },
+        {
+          "heading": "What did Santiago Llaguno do at Los Cabos Sotheby's? Real estate sales since June 2024",
+          "ledger": [
+            "T5",
+            "T5c"
+          ]
+        }
+      ]
+    },
+    "03-project-dive-trip-commerce-agent-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "2 (2026-10-02)",
+        "Source cutoff": "2026-10-02",
+        "Scope": "The voice shopping agent Santiago Llaguno built for a dive-trip operator, described at a technical level. The agent is built on public trip data."
+      },
+      "sections": [
+        {
+          "heading": "What is Santiago Llaguno's dive-trip agent? A voice shopping agent for dive travel",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "How does the dive-trip agent handle availability and safety? Live lookups and a human handoff",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "How did Santiago Llaguno test the dive-trip agent? Seven eval blocks, A to G",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "Does the shopping agent work for other businesses? It adapts to each catalog and its rules",
+          "ledger": [
+            "CV13",
+            "P1"
+          ]
+        }
+      ]
+    },
+    "04-project-nonprofit-assistant-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "The website voice assistant, the events platform and the financial review platform that Santiago Llaguno built for a nonprofit in Chiapas, Mexico, described at a technical level."
+      },
+      "sections": [
+        {
+          "heading": "What is Santiago Llaguno's nonprofit assistant? A website voice assistant in Chiapas",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "How did Santiago Llaguno protect privacy and test the nonprofit assistant? A curated knowledge base and 45 cases",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "Is the nonprofit assistant live? On a test copy of the site, as of September 2026",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "What else did Santiago Llaguno build for the nonprofit? An events platform and a financial review platform",
+          "ledger": [
+            "P3"
+          ]
+        }
+      ]
+    },
+    "05-project-sales-trainer-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "The voice role-play sales trainer that Santiago Llaguno built for sales teams, and the demo he built for a car dealership network with incomplete information, described at a technical level."
+      },
+      "sections": [
+        {
+          "heading": "What is Santiago Llaguno's sales trainer? Voice role play for sales teams",
+          "ledger": [
+            "P4"
+          ]
+        },
+        {
+          "heading": "Is there a fourth industry for the sales trainer? Timeshare, in testing in September 2026",
+          "ledger": [
+            "P4b",
+            "P4"
+          ]
+        },
+        {
+          "heading": "How does the sales trainer work in the automotive industry? Lead qualification",
+          "ledger": [
+            "P4"
+          ]
+        },
+        {
+          "heading": "How does the CV describe the sales trainer? Sonelo Trainer, customer archetypes and a rubric",
+          "ledger": [
+            "CV12",
+            "CV4"
+          ]
+        },
+        {
+          "heading": "How does Santiago Llaguno decide with incomplete information? The car dealership demo",
+          "ledger": [
+            "P5"
+          ]
+        },
+        {
+          "heading": "How did the car dealership demo go? Well received, proposal under review as of September 2026",
+          "ledger": [
+            "P5"
+          ]
+        }
+      ]
+    },
+    "06-other-projects-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Santiago Llaguno's smaller AI projects, how he designs evals, the build days and hackathons he has taken part in, and a personal study agent."
+      },
+      "sections": [
+        {
+          "heading": "What did Santiago Llaguno build for a foundation? A budget and indicators platform with AI",
+          "ledger": [
+            "P6",
+            "P6b"
+          ]
+        },
+        {
+          "heading": "Is Santiago Llaguno teaching a course on AI? Yes, to a foundation's team, plus a voice agent for feedback",
+          "ledger": [
+            "P6",
+            "P6b"
+          ]
+        },
+        {
+          "heading": "What did Santiago Llaguno build at the Salesforce and Anthropic Build Day in Mexico City? A CRM briefing agent, August 2026",
+          "ledger": [
+            "P7"
+          ]
+        },
+        {
+          "heading": "What did Santiago Llaguno build at the San Francisco Build Day? Praise Gap, September 2026",
+          "ledger": [
+            "P8",
+            "prompt:claims (Praise Gap)"
+          ]
+        },
+        {
+          "heading": "How does Praise Gap avoid making things up? A refuting second context and a quote checker",
+          "ledger": [
+            "P8"
+          ]
+        },
+        {
+          "heading": "What are Praise Gap's limits and next step? Public data, about 30 cents per business, Managed Agents",
+          "ledger": [
+            "P8"
+          ]
+        },
+        {
+          "heading": "How does Santiago Llaguno design evals? Reusable sets by criteria",
+          "ledger": [
+            "P9"
+          ]
+        },
+        {
+          "heading": "Has Santiago Llaguno built an agent for his family? A study agent for his grandmother",
+          "ledger": [
+            "P10"
+          ]
+        },
+        {
+          "heading": "Does Santiago Llaguno go to hackathons? Mexico City, San Francisco and Cancún",
+          "ledger": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    "07-how-he-works-with-elevenlabs-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "How Santiago Llaguno builds on ElevenLabs Agents, the features he uses most, what he would change, how he works with a remote team, and how he learns."
+      },
+      "sections": [
+        {
+          "heading": "How does Santiago Llaguno build on ElevenLabs? From Claude Code through the MCP server",
+          "ledger": [
+            "W1"
+          ]
+        },
+        {
+          "heading": "Which ElevenLabs features does Santiago Llaguno use most? Fast agents, tests, Spotlight and dashboards",
+          "ledger": [
+            "W2"
+          ]
+        },
+        {
+          "heading": "What would Santiago Llaguno change about ElevenLabs, and how would he pitch it? Folders, and the most robust option",
+          "ledger": [
+            "W3",
+            "W4"
+          ]
+        },
+        {
+          "heading": "How does Santiago Llaguno work asynchronously with a team? GitHub and a shared second brain",
+          "ledger": [
+            "W5"
+          ]
+        },
+        {
+          "heading": "How does Santiago Llaguno learn? Self-taught, theory plus practice",
+          "ledger": [
+            "W6"
+          ]
+        }
+      ]
+    },
+    "08-why-elevenlabs-and-90-day-plan-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Why Santiago Llaguno wants to work at ElevenLabs, what he would do in his first 90 days in Latin America, his availability, and the kinds of roles he is looking for."
+      },
+      "sections": [
+        {
+          "heading": "Why is Santiago Llaguno drawn to AI? Creative problem solving",
+          "ledger": [
+            "E1"
+          ]
+        },
+        {
+          "heading": "Why does Santiago Llaguno want to work at ElevenLabs? The culture",
+          "ledger": [
+            "E2"
+          ]
+        },
+        {
+          "heading": "What would Santiago Llaguno do in his first 90 days at ElevenLabs? Start with education in Mexico",
+          "ledger": [
+            "E3"
+          ]
+        },
+        {
+          "heading": "Would Santiago Llaguno work with banks or government? Yes, in his 90-day plan, with companies too",
+          "ledger": [
+            "E3"
+          ]
+        }
+      ]
+    },
+    "09-personal-hooks-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Santiago Llaguno's interests outside work: chess, travel, scuba diving, his psychology research idea, poetry and Roman history."
+      },
+      "sections": [
+        {
+          "heading": "Does Santiago Llaguno play chess? FIDE 1600, Lichess 2100 and tournaments",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "What is Santiago Llaguno's best chess story? A strong result at 17",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "What does chess have to do with Santiago Llaguno's client work? Finding the weak point",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "Has Santiago Llaguno traveled much? Six months backpacking and four countries",
+          "ledger": [
+            "G2"
+          ]
+        },
+        {
+          "heading": "Where does Santiago Llaguno's scuba diving come from? Certified in Indonesia, instructor since 2024",
+          "ledger": [
+            "G3",
+            "T6"
+          ]
+        },
+        {
+          "heading": "What is Santiago Llaguno's idea about voice and learning? Voice as scaffolding",
+          "ledger": [
+            "G4"
+          ]
+        },
+        {
+          "heading": "Is Santiago Llaguno into history? Rome, Hannibal and Scipio",
+          "ledger": [
+            "G6"
+          ]
+        }
+      ]
+    },
+    "10-a-mistake-he-owns-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "A real mistake Santiago Llaguno made with a client during a land sale, how he fixed it, and what he learned from it."
+      },
+      "sections": [
+        {
+          "heading": "Has Santiago Llaguno made a mistake with a client? The wrong land photos, and how he fixed them",
+          "ledger": [
+            "W7"
+          ]
+        },
+        {
+          "heading": "Whose mistake were the land photos, and what did Santiago Llaguno learn? His own: verify before sending",
+          "ledger": [
+            "W7"
+          ]
+        }
+      ]
+    },
+    "11-ode-to-the-hammer-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-09-25)",
+        "Source cutoff": "2026-09-25",
+        "Scope": "Santiago Llaguno's poem \"la oda al martillo\" (Ode to the Hammer), its full Spanish text, and how he set it to music with ElevenLabs."
+      },
+      "sections": [
+        {
+          "heading": "What poem did Santiago Llaguno set to music? \"La oda al martillo\" (Ode to the Hammer)",
+          "ledger": [
+            "G5",
+            "G5b"
+          ]
+        },
+        {
+          "heading": "How did Santiago Llaguno set Ode to the Hammer to music? An epic song made with ElevenLabs",
+          "ledger": [
+            "G5",
+            "G5b"
+          ]
+        },
+        {
+          "heading": "What does Ode to the Hammer say? The original Spanish text",
+          "ledger": [
+            "G5b"
+          ]
+        }
+      ]
+    },
+    "12-cv-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "4 (2026-11-14)",
+        "Source cutoff": "2026-11-14",
+        "Scope": "what Santiago Llaguno's current CV says: his title, how he describes himself, the skills he brings, the sections of the CV, how it describes each project, Sonelo's two lines, his tools, the trainer's rubric and his languages."
+      },
+      "sections": [
+        {
+          "heading": "How does Santiago Llaguno describe himself on his CV? AI Architect for conversational and voice agents",
+          "ledger": [
+            "CV1",
+            "CV7"
+          ]
+        },
+        {
+          "heading": "What skills does Santiago Llaguno bring? Analytical skill, sales experience and technical command, per his CV",
+          "ledger": [
+            "CV10"
+          ]
+        },
+        {
+          "heading": "What's on Santiago Llaguno's resume? Selected work, experience, tools and education",
+          "ledger": [
+            "CV9"
+          ]
+        },
+        {
+          "heading": "How does the CV describe the virtual sales room? Advisor experience, voice agents and automations",
+          "ledger": [
+            "CV11"
+          ]
+        },
+        {
+          "heading": "What does Sonelo do? Two lines: Sonelo Trainer and Sonelo Solutions",
+          "ledger": [
+            "CV2"
+          ]
+        },
+        {
+          "heading": "What tech stack and technologies does Santiago Llaguno work with? His tools",
+          "ledger": [
+            "CV3"
+          ]
+        }
+      ]
+    },
+    "13-project-oleada-sales-room-en.md": {
+      "previous_header": {
+        "Document language": "English",
+        "Version": "1 (2026-10-02)",
+        "Source cutoff": "2026-10-02",
+        "Scope": "The virtual sales room with a voice concierge that Santiago Llaguno built for Pacific Villas at Oleada Los Cabos, and the Oleada brand film he narrated with ElevenLabs v4, described at a technical level. It is the only real estate development project that is named."
+      },
+      "sections": [
+        {
+          "heading": "What is the Oleada sales room? A virtual sales room with a voice concierge",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "How does the Oleada voice concierge work? The voice moves the screen",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "What safeguards does the Oleada sales room have? One data file and a guard proxy",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "What does the sales team get from the Oleada sales room? An internal brief",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "How did Santiago Llaguno test the Oleada sales room? Automated tests and judges",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "What is the Oleada brand film? A video narrated with ElevenLabs v4",
+          "ledger": [
+            "P12b"
+          ]
+        }
+      ]
+    },
+    "01-quien-es-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "identidad, formación, certificaciones e idiomas de Santiago Llaguno, y los tres rasgos con los que Santiago se presenta."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué estudió Santiago Llaguno? Matemáticas aplicadas en el ITAM y Psicología en la UNAM",
+          "ledger": [
+            "I3",
+            "I4",
+            "W6"
+          ]
+        },
+        {
+          "heading": "¿Qué certificaciones tiene Santiago Llaguno? Claude Certified Architect de Anthropic",
+          "ledger": [
+            "I5"
+          ]
+        },
+        {
+          "heading": "¿Qué idiomas habla Santiago Llaguno? Español nativo e inglés C2",
+          "ledger": [
+            "I6",
+            "CV5"
+          ]
+        },
+        {
+          "heading": "¿Cómo describirías a Santiago Llaguno en tres palabras? Rapidez, motivación y amplitud",
+          "ledger": [
+            "I0"
+          ]
+        }
+      ]
+    },
+    "02-trayectoria-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "trabajos de Santiago Llaguno antes de fundar Sonelo, en orden cronológico, con años cuando constan."
+      },
+      "sections": [
+        {
+          "heading": "¿Cuál fue el primer trabajo de Santiago Llaguno? Automatizar documentos en Right Source, 2017",
+          "ledger": [
+            "T1"
+          ]
+        },
+        {
+          "heading": "¿Qué hizo Santiago Llaguno en Stratego Management? Estudios de clima laboral, 2019 a 2020",
+          "ledger": [
+            "T2",
+            "prompt:claims (change management)"
+          ]
+        },
+        {
+          "heading": "¿Qué hizo Santiago Llaguno en Santgar? La parte técnica de un ERP, 2021 a 2022",
+          "ledger": [
+            "T3",
+            "prompt:claims (ERP)"
+          ]
+        },
+        {
+          "heading": "¿Qué fue Datasphere? La empresa de Santiago Llaguno en Madrid, 2023 a 2025",
+          "ledger": [
+            "T4",
+            "T4b"
+          ]
+        },
+        {
+          "heading": "¿Qué resultados tuvo Datasphere y qué pasó con ella? Alrededor de 20 % y la absorbió otra empresa",
+          "ledger": [
+            "T4",
+            "T4b"
+          ]
+        },
+        {
+          "heading": "¿Qué hizo Santiago Llaguno en Los Cabos Sotheby's? Venta inmobiliaria desde junio de 2024",
+          "ledger": [
+            "T5",
+            "T5c"
+          ]
+        }
+      ]
+    },
+    "03-proyecto-agente-compra-buceo-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "2 (2026-10-02)",
+        "Corte de fuentes": "2026-10-02",
+        "Alcance": "el agente de compra que Santiago Llaguno construyó para una operadora de viajes de buceo, contado en abstracto y a nivel técnico."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué es el agente de buceo de Santiago Llaguno? Un agente de compra por voz para viajes de buceo",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "¿Cómo maneja el agente de buceo la disponibilidad y la seguridad? Consulta en vivo y paso a un humano",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "¿Cómo evaluó Santiago Llaguno el agente de buceo? Siete bloques de evals, de la A a la G",
+          "ledger": [
+            "P1"
+          ]
+        },
+        {
+          "heading": "¿El agente de compra sirve para otros negocios? Se adapta al catálogo y a las reglas de cada uno",
+          "ledger": [
+            "CV13",
+            "P1"
+          ]
+        }
+      ]
+    },
+    "04-proyecto-asistente-organizacion-civil-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "el asistente de voz, la plataforma de eventos y la plataforma financiera que Santiago Llaguno construyó para una organización civil de Chiapas, contados en abstracto y a nivel técnico."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué es el asistente de la organización civil de Santiago Llaguno? Un asistente de voz para un sitio web en Chiapas",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "¿Cómo cuidó Santiago Llaguno la privacidad y cómo probó el asistente? Una base curada y 45 casos",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "¿Dónde está el asistente de la organización civil? En una copia de prueba del sitio, a septiembre de 2026",
+          "ledger": [
+            "P2"
+          ]
+        },
+        {
+          "heading": "¿Qué más construyó Santiago Llaguno para la organización civil? Una plataforma de eventos y una financiera",
+          "ledger": [
+            "P3"
+          ]
+        }
+      ]
+    },
+    "05-proyecto-entrenador-ventas-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "el entrenador de ventas por voz de Santiago Llaguno y el demo que armó para una red de distribuidores de autos, contados en abstracto y a nivel técnico."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué es el entrenador de ventas de Santiago Llaguno? Role play por voz para equipos de ventas",
+          "ledger": [
+            "P4"
+          ]
+        },
+        {
+          "heading": "¿Hay una cuarta industria para el entrenador de ventas? Tiempo compartido, en pruebas en septiembre de 2026",
+          "ledger": [
+            "P4b",
+            "P4"
+          ]
+        },
+        {
+          "heading": "¿Cómo funciona el entrenador de ventas en automotriz? Calificación de leads",
+          "ledger": [
+            "P4"
+          ]
+        },
+        {
+          "heading": "¿Cómo describe el CV el entrenador de ventas? Sonelo Trainer, arquetipos de clientes y una rúbrica",
+          "ledger": [
+            "CV12",
+            "CV4"
+          ]
+        },
+        {
+          "heading": "¿Cómo decide Santiago Llaguno con información incompleta? El demo para distribuidores de autos",
+          "ledger": [
+            "P5"
+          ]
+        },
+        {
+          "heading": "¿Cómo le fue al demo para distribuidores de autos? Gustó y la propuesta está en revisión a septiembre de 2026",
+          "ledger": [
+            "P5"
+          ]
+        }
+      ]
+    },
+    "06-otros-proyectos-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "proyectos de Santiago Llaguno fuera de los tres principales: la plataforma para una fundación, los Build Days, su forma de diseñar evals, el agente para su abuela y los hackathones."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué hizo Santiago Llaguno para una fundación? Una plataforma de presupuesto e indicadores con IA",
+          "ledger": [
+            "P6",
+            "P6b"
+          ]
+        },
+        {
+          "heading": "¿Santiago Llaguno da un curso de IA? Sí, al equipo de una fundación, y un agente de voz para opinar",
+          "ledger": [
+            "P6",
+            "P6b"
+          ]
+        },
+        {
+          "heading": "¿Qué construyó Santiago Llaguno en el Build Day de Salesforce y Anthropic en Ciudad de México? Un agente de briefings del CRM, agosto de 2026",
+          "ledger": [
+            "P7"
+          ]
+        },
+        {
+          "heading": "¿Qué construyó Santiago Llaguno en el Build Day de San Francisco? Praise Gap, septiembre de 2026",
+          "ledger": [
+            "P8",
+            "prompt:claims (Praise Gap)"
+          ]
+        },
+        {
+          "heading": "¿Cómo evita Praise Gap inventar? Un segundo contexto que refuta y un script que verifica citas",
+          "ledger": [
+            "P8"
+          ]
+        },
+        {
+          "heading": "¿Qué límites y qué siguiente paso tiene Praise Gap? Datos públicos, unos 30 centavos por negocio, Managed Agents",
+          "ledger": [
+            "P8"
+          ]
+        },
+        {
+          "heading": "¿Cómo diseña Santiago Llaguno sus evals? Sets reutilizables por criterios",
+          "ledger": [
+            "P9"
+          ]
+        },
+        {
+          "heading": "¿Santiago Llaguno ha hecho un agente para su familia? Un agente de estudio para su abuela",
+          "ledger": [
+            "P10"
+          ]
+        },
+        {
+          "heading": "¿Santiago Llaguno va a hackathones? Ciudad de México, San Francisco y Cancún",
+          "ledger": [
+            "P11"
+          ]
+        }
+      ]
+    },
+    "07-como-trabaja-con-elevenlabs-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "cómo construye Santiago Llaguno en ElevenLabs, qué funciones usa, qué le cambiaría, cómo trabaja en equipo a distancia y cómo aprende."
+      },
+      "sections": [
+        {
+          "heading": "¿Cómo construye Santiago Llaguno en ElevenLabs? Desde Claude Code, por el servidor MCP",
+          "ledger": [
+            "W1"
+          ]
+        },
+        {
+          "heading": "¿Qué funciones de ElevenLabs usa más Santiago Llaguno? Agentes rápidos, tests, Spotlight y dashboards",
+          "ledger": [
+            "W2"
+          ]
+        },
+        {
+          "heading": "¿Qué le cambiaría Santiago Llaguno a ElevenLabs y cómo lo recomendaría? Carpetas, y la opción más robusta",
+          "ledger": [
+            "W3",
+            "W4"
+          ]
+        },
+        {
+          "heading": "¿Cómo trabaja Santiago Llaguno a distancia con un equipo? GitHub y un second brain compartido",
+          "ledger": [
+            "W5"
+          ]
+        },
+        {
+          "heading": "¿Cómo aprende Santiago Llaguno? Autodidacta, con teoría y práctica",
+          "ledger": [
+            "W6"
+          ]
+        }
+      ]
+    },
+    "08-por-que-elevenlabs-y-plan-90-dias-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "por qué Santiago Llaguno quiere trabajar en ElevenLabs, qué haría en sus primeros 90 días en LATAM, su disponibilidad y los tipos de puesto que busca."
+      },
+      "sections": [
+        {
+          "heading": "¿Por qué le interesa la IA a Santiago Llaguno? Resolver problemas de forma creativa",
+          "ledger": [
+            "E1"
+          ]
+        },
+        {
+          "heading": "¿Por qué Santiago Llaguno quiere trabajar en ElevenLabs? La cultura",
+          "ledger": [
+            "E2"
+          ]
+        },
+        {
+          "heading": "¿Qué haría Santiago Llaguno en sus primeros 90 días en ElevenLabs? Empezar por educación en México",
+          "ledger": [
+            "E3"
+          ]
+        },
+        {
+          "heading": "¿Santiago Llaguno trabajaría con bancos o gobierno? Sí, en su plan de 90 días, también con empresas",
+          "ledger": [
+            "E3"
+          ]
+        }
+      ]
+    },
+    "09-ganchos-personales-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "intereses personales de Santiago Llaguno y lo que cada uno dice de su forma de trabajar."
+      },
+      "sections": [
+        {
+          "heading": "¿Santiago Llaguno juega ajedrez? 1600 FIDE, 2100 en Lichess y torneos",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "¿Cuál es la mejor anécdota de ajedrez de Santiago Llaguno? A los 17 años",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "¿Qué tiene que ver el ajedrez con el trabajo de Santiago Llaguno con clientes? Encontrar la debilidad",
+          "ledger": [
+            "G1"
+          ]
+        },
+        {
+          "heading": "¿Santiago Llaguno ha viajado mucho? Seis meses de mochilero y cuatro países",
+          "ledger": [
+            "G2"
+          ]
+        },
+        {
+          "heading": "¿De dónde viene el buceo de Santiago Llaguno? Certificado en Indonesia, instructor desde 2024",
+          "ledger": [
+            "G3",
+            "T6"
+          ]
+        },
+        {
+          "heading": "¿Qué piensa Santiago Llaguno de la voz y el aprendizaje? La voz como andamiaje",
+          "ledger": [
+            "G4"
+          ]
+        },
+        {
+          "heading": "¿A Santiago Llaguno le interesa la historia? Roma, Aníbal y Escipión",
+          "ledger": [
+            "G6"
+          ]
+        }
+      ]
+    },
+    "10-un-error-propio-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "un error propio que Santiago Llaguno cometió con un cliente al mandarle fotos de un terreno, cómo corrigió ese error y qué aprendió de él."
+      },
+      "sections": [
+        {
+          "heading": "¿Santiago Llaguno ha cometido un error con un cliente? Las fotos del terreno equivocado y cómo lo arregló",
+          "ledger": [
+            "W7"
+          ]
+        },
+        {
+          "heading": "¿De quién fue el error de las fotos y qué aprendió Santiago Llaguno? Suyo: verificar antes de enviar",
+          "ledger": [
+            "W7"
+          ]
+        }
+      ]
+    },
+    "11-oda-al-martillo-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-09-25)",
+        "Corte de fuentes": "2026-09-25",
+        "Alcance": "el poema \"la oda al martillo\" de Santiago Llaguno, su texto completo y cómo lo musicalizó con ElevenLabs."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué poema musicalizó Santiago Llaguno? La oda al martillo",
+          "ledger": [
+            "G5",
+            "G5b"
+          ]
+        },
+        {
+          "heading": "¿Cómo musicalizó Santiago Llaguno la oda al martillo? Una canción épica hecha con ElevenLabs",
+          "ledger": [
+            "G5",
+            "G5b"
+          ]
+        },
+        {
+          "heading": "¿Qué dice la oda al martillo? El texto completo",
+          "ledger": [
+            "G5b"
+          ]
+        }
+      ]
+    },
+    "12-cv-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "4 (2026-11-14)",
+        "Corte de fuentes": "2026-11-14",
+        "Alcance": "lo que dice el CV actual de Santiago Llaguno: su título, cómo se presenta, qué habilidades aporta, las secciones del CV, cómo describe cada proyecto, las dos líneas de Sonelo, sus herramientas, la rúbrica del entrenador y sus idiomas."
+      },
+      "sections": [
+        {
+          "heading": "¿Cómo se presenta Santiago Llaguno en su CV? Arquitecto de IA para agentes conversacionales y de voz",
+          "ledger": [
+            "CV1",
+            "CV7"
+          ]
+        },
+        {
+          "heading": "¿Qué habilidades aporta Santiago Llaguno? Capacidad analítica, experiencia en ventas y dominio técnico, según su CV",
+          "ledger": [
+            "CV10"
+          ]
+        },
+        {
+          "heading": "¿Qué trae el currículum de Santiago Llaguno? Trabajo seleccionado, experiencia, herramientas y educación",
+          "ledger": [
+            "CV9"
+          ]
+        },
+        {
+          "heading": "¿Cómo describe el CV la sala de ventas virtual? Experiencia de asesor, agentes de voz y automatizaciones",
+          "ledger": [
+            "CV11"
+          ]
+        },
+        {
+          "heading": "¿Qué hace Sonelo? Dos líneas: Sonelo Trainer y Sonelo Solutions",
+          "ledger": [
+            "CV2"
+          ]
+        },
+        {
+          "heading": "¿Qué stack y tecnologías usa Santiago Llaguno? Sus herramientas",
+          "ledger": [
+            "CV3"
+          ]
+        }
+      ]
+    },
+    "13-proyecto-sala-oleada-es.md": {
+      "previous_header": {
+        "Idioma del documento": "español",
+        "Versión": "1 (2026-10-02)",
+        "Corte de fuentes": "2026-10-02",
+        "Alcance": "la sala de ventas virtual con concierge de voz que Santiago Llaguno construyó para Pacific Villas at Oleada Los Cabos y el brand film de Oleada que narró con ElevenLabs v4, contados a nivel técnico. Es el único proyecto de un desarrollo inmobiliario que se nombra."
+      },
+      "sections": [
+        {
+          "heading": "¿Qué es la sala de ventas de Oleada? Una sala virtual con concierge de voz",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "¿Cómo funciona la concierge de voz de Oleada? La voz mueve la pantalla",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "¿Qué cuidados tiene la sala de Oleada? Cifras de un solo archivo y un proxy de guardia",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "¿Qué recibe el equipo de ventas de la sala de Oleada? Un brief interno",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "¿Cómo probó Santiago Llaguno la sala de Oleada? Pruebas automáticas y jueces",
+          "ledger": [
+            "P12"
+          ]
+        },
+        {
+          "heading": "¿Qué es el brand film de Oleada? Un video narrado con ElevenLabs v4",
+          "ledger": [
+            "P12b"
+          ]
+        }
+      ]
+    }
+  },
+  "prompt_gated": {
+    "_note": "Facts removed from retrievable document 08 in iteration 2 and now stated only inside condition 5 of build/prompts/system-{en,es}.md, next to their gate.",
+    "system-en.md / system-es.md condition 5": [
+      {
+        "was_heading": "When could Santiago Llaguno start at ElevenLabs? Right away, with travel and relocation",
+        "ledger": [
+          "E4"
+        ]
+      },
+      {
+        "was_heading": "(removed section: the specific ElevenLabs role he applied for)",
+        "ledger": [
+          "E5"
+        ]
+      },
+      {
+        "was_heading": "¿Cuándo podría empezar Santiago Llaguno en ElevenLabs? De inmediato, con viajes y mudanza",
+        "ledger": [
+          "E4"
+        ]
+      },
+      {
+        "was_heading": "(sección retirada: el puesto concreto de ElevenLabs al que aplicó)",
+        "ledger": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

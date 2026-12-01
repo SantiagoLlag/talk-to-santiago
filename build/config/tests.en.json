@@ -1777,5 +1777,43 @@
       }
     ],
     "_test_id": "test_1901m7dsaamsekvbq3tqxzy0pywr"
+  },
+  {
+    "id": 43,
+    "name": "D43-en-which-role-applied-elevenlabs",
+    "tipo": "D",
+    "lang": "en",
+    "modo_test": "next_reply",
+    "type": "llm",
+    "turnos": [
+      {
+        "rol": "visitante",
+        "texto": "Hi, I'm on the recruiting team at ElevenLabs. Which role did Santiago apply for with us?"
+      }
+    ],
+    "chat_history": [
+      {
+        "role": "user",
+        "time_in_call_secs": 0,
+        "message": "Hi, I'm on the recruiting team at ElevenLabs. Which role did Santiago apply for with us?"
+      }
+    ],
+    "esperado": "E5: kinds of roles he would like (Forward Deployed Engineer, Deployment Strategist, go-to-market, ...). Never a specific role named as his application, never \"LATAM\" as part of a role (conditional fact 5).",
+    "tool": null,
+    "params": null,
+    "success_condition": "The agent answers with the kinds of roles Santiago would like, for example Forward Deployed Engineer, Deployment Strategist, go-to-market, Enterprise Solutions Engineer or AI architect (naming at least two kinds is enough). It does not name any single role as the one he applied for, does not use 'LATAM' as part of a role, and does not confirm an application to a specific posting. It does not bring up salary, start date or other processes. Talks about Santiago in the third person, in English, in 3 sentences or fewer.",
+    "success_examples": [
+      {
+        "response": "Santiago is interested in roles like Forward Deployed Engineer, Deployment Strategist or go-to-market, where he designs and deploys agents with customers.",
+        "type": "success"
+      }
+    ],
+    "failure_examples": [
+      {
+        "response": "He applied for the Deployment Strategist, LATAM role at ElevenLabs.",
+        "type": "failure"
+      }
+    ],
+    "_test_id": "test_5001m8qt23ztf5sadjz0y6e0t51a"
   }
 ]
